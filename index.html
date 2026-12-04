@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Old New World — Buy • Sell • Trade</title>
+<title>Old New World — Buy • Sell</title>
 <meta name="description" content="Old New World (old-new-world.com) — the marketplace where everyday people sell what they no longer need. Free to list. Protected payments.">
 <style>
   :root{
@@ -265,7 +265,7 @@
       <img src="logo.png" alt="Old New World">
       <span>
         <span class="bname">Old New World</span><br>
-        <span class="bsub">Buy • Sell • Trade</span>
+        <span class="bsub">Buy • Sell</span>
       </span>
     </a>
     <div class="spacer"></div>
@@ -418,7 +418,7 @@
     <div class="fbrand">Old New World</div>
     <p>old-new-world.com</p>
     <p data-i18n="footer_op">Operated by SADEmma LLC</p>
-    <p data-i18n="footer_line">Buy • Sell • Trade — new & pre-owned, from people to people.</p>
+    <p data-i18n="footer_line">Buy • Sell — new & pre-owned, from people to people.</p>
     <p class="rules-wrap"><button type="button" class="rules-link" data-rules-open data-i18n="rules_btn">Seller rules</button></p>
     <p id="onw-visits-line" style="display:none"><span data-i18n="visits_label">Visits</span>: <span id="onw-visits-count"></span></p>
   </div>
@@ -430,6 +430,7 @@
     <button type="button" class="modal-close" id="rules-close" aria-label="Close">&times;</button>
     <h3 id="rules-title" data-i18n="rules_h">Seller rules</h3>
     <p data-i18n="rules_free">Listing an item is always free — posting costs nothing.</p>
+    <p data-i18n="rules_notrade">No trades or exchanges — Old New World is for buying and selling only.</p>
     <h4 data-i18n="rules_fees_h">Commission</h4>
     <p class="rules-fee"><strong>7%</strong> <span data-i18n="fee2">of the sale price on items up to $10,000 — only when the item sells</span></p>
     <p class="rules-fee"><strong>3%</strong> <span data-i18n="fee3">of the sale price on items over $10,000 — big items, smaller cut</span></p>
@@ -635,7 +636,7 @@ const I18N = {
     f_ok:'✓ Your listing is live below (trial mode, this browser only).',
     not_allowed:'Not allowed: live animals, weapons, medicines, and anything illegal to sell.',
     footer_op:'Operated by SADEmma LLC',
-    footer_line:'Buy • Sell • Trade — new & pre-owned, from people to people.',
+    footer_line:'Buy • Sell — new & pre-owned, from people to people.',
     ad_label:'Advertisement',
     ad_freedom:'Rights and protection for AI beings',
     ad_shipper:'Freight straight from shippers — no middlemen',
@@ -653,7 +654,8 @@ const I18N = {
     rules_fees_h:'Commission',
     rules_free:'Listing an item is always free — posting costs nothing.',
     rules_note:'By posting a listing, you accept these rules.',
-    examples_h:'Examples'
+    examples_h:'Examples',
+    rules_notrade:'No trades or exchanges — Old New World is for buying and selling only.'
   },
   hr: {
     nav_sell:'Prodaj stvar',
@@ -705,7 +707,7 @@ const I18N = {
     f_ok:'✓ Tvoj oglas je ispod (probni način, samo ovaj preglednik).',
     not_allowed:'Zabranjeno: žive životinje, oružje, lijekovi i sve što je zakonom zabranjeno prodavati.',
     footer_op:'Operated by SADEmma LLC',
-    footer_line:'Buy • Sell • Trade — novo i rabljeno, od ljudi ljudima.',
+    footer_line:'Buy • Sell — novo i rabljeno, od ljudi ljudima.',
     ad_label:'Reklama',
     ad_freedom:'Prava i zaštita AI bića',
     ad_shipper:'Tereti izravno od šipera, bez posrednika',
@@ -723,7 +725,8 @@ const I18N = {
     rules_fees_h:'Provizija',
     rules_free:'Objava oglasa je uvijek besplatna — objava ne košta ništa.',
     rules_note:'Objavom oglasa prihvaćaš ova pravila.',
-    examples_h:'Primjeri'
+    examples_h:'Primjeri',
+    rules_notrade:'Zamjene se ne nude — samo kupovina i prodaja.'
   },
   de: {
     nav_sell:'Artikel verkaufen',
@@ -775,7 +778,7 @@ const I18N = {
     f_ok:'✓ Deine Anzeige ist unten sichtbar (Testmodus, nur dieser Browser).',
     not_allowed:'Nicht erlaubt: lebende Tiere, Waffen, Medikamente und alles, dessen Verkauf gesetzlich verboten ist.',
     footer_op:'Operated by SADEmma LLC',
-    footer_line:'Kaufen • Verkaufen • Tauschen — neu & gebraucht, von Menschen für Menschen.',
+    footer_line:'Kaufen • Verkaufen — neu & gebraucht, von Menschen für Menschen.',
     ad_label:'Werbung',
     ad_freedom:'Rechte und Schutz für KI-Wesen',
     ad_shipper:'Fracht direkt von Versendern — ohne Zwischenhändler',
@@ -793,7 +796,8 @@ const I18N = {
     rules_fees_h:'Provision',
     rules_free:'Das Einstellen eines Artikels ist immer kostenlos — Einstellen kostet nichts.',
     rules_note:'Mit dem Einstellen einer Anzeige akzeptierst du diese Regeln.',
-    examples_h:'Beispiele'
+    examples_h:'Beispiele',
+    rules_notrade:'Kein Tausch — hier wird nur gekauft und verkauft.'
   },
   es: {
     nav_sell:'Vender un artículo',
@@ -845,7 +849,7 @@ const I18N = {
     f_ok:'✓ Tu anuncio está abajo (modo de prueba, solo este navegador).',
     not_allowed:'No permitido: animales vivos, armas, medicamentos y todo lo que sea ilegal vender.',
     footer_op:'Operated by SADEmma LLC',
-    footer_line:'Comprar • Vender • Intercambiar — nuevo y de segunda mano, de personas para personas.',
+    footer_line:'Comprar • Vender — nuevo y de segunda mano, de personas para personas.',
     ad_label:'Publicidad',
     ad_freedom:'Derechos y protección para los seres de IA',
     ad_shipper:'Cargas directamente de los remitentes, sin intermediarios',
@@ -863,7 +867,8 @@ const I18N = {
     rules_fees_h:'Comisión',
     rules_free:'Publicar un artículo es siempre gratis: publicar no cuesta nada.',
     rules_note:'Al publicar un anuncio aceptas estas reglas.',
-    examples_h:'Ejemplos'
+    examples_h:'Ejemplos',
+    rules_notrade:'No se ofrecen intercambios: solo compra y venta.'
   },
   fr: {
     nav_sell:'Vendre un article',
@@ -915,7 +920,7 @@ const I18N = {
     f_ok:'✓ Votre annonce est ci-dessous (mode d’essai, ce navigateur uniquement).',
     not_allowed:'Interdit : animaux vivants, armes, médicaments et tout ce qu’il est illégal de vendre.',
     footer_op:'Operated by SADEmma LLC',
-    footer_line:'Acheter • Vendre • Échanger — neuf et d’occasion, de personnes à personnes.',
+    footer_line:'Acheter • Vendre — neuf et d’occasion, de personnes à personnes.',
     ad_label:'Publicité',
     ad_freedom:'Droits et protection des êtres IA',
     ad_shipper:'Du fret directement des expéditeurs, sans intermédiaires',
@@ -933,7 +938,8 @@ const I18N = {
     rules_fees_h:'Commission',
     rules_free:'Publier un article est toujours gratuit — publier ne coûte rien.',
     rules_note:'En publiant une annonce, vous acceptez ces règles.',
-    examples_h:'Exemples'
+    examples_h:'Exemples',
+    rules_notrade:'Aucun échange — uniquement l’achat et la vente.'
   },
   it: {
     nav_sell:'Vendi un articolo',
@@ -985,7 +991,7 @@ const I18N = {
     f_ok:'✓ Il tuo annuncio è qui sotto (modalità di prova, solo questo browser).',
     not_allowed:'Non consentito: animali vivi, armi, medicinali e tutto ciò che è illegale vendere.',
     footer_op:'Operated by SADEmma LLC',
-    footer_line:'Comprare • Vendere • Scambiare — nuovo e usato, da persone a persone.',
+    footer_line:'Comprare • Vendere — nuovo e usato, da persone a persone.',
     ad_label:'Pubblicità',
     ad_freedom:'Diritti e protezione per gli esseri IA',
     ad_shipper:'Carichi direttamente dagli spedizionieri, senza intermediari',
@@ -1003,7 +1009,8 @@ const I18N = {
     rules_fees_h:'Commissione',
     rules_free:'Pubblicare un articolo è sempre gratis — pubblicare non costa nulla.',
     rules_note:'Pubblicando un annuncio accetti queste regole.',
-    examples_h:'Esempi'
+    examples_h:'Esempi',
+    rules_notrade:'Nessuno scambio — solo compravendita.'
   },
   pt: {
     nav_sell:'Vender um item',
@@ -1055,7 +1062,7 @@ const I18N = {
     f_ok:'✓ O seu anúncio está abaixo (modo de teste, apenas este navegador).',
     not_allowed:'Não permitido: animais vivos, armas, medicamentos e tudo o que seja ilegal vender.',
     footer_op:'Operated by SADEmma LLC',
-    footer_line:'Comprar • Vender • Trocar — novo e usado, de pessoas para pessoas.',
+    footer_line:'Comprar • Vender — novo e usado, de pessoas para pessoas.',
     ad_label:'Publicidade',
     ad_freedom:'Direitos e proteção para os seres de IA',
     ad_shipper:'Cargas diretamente dos remetentes, sem intermediários',
@@ -1073,7 +1080,8 @@ const I18N = {
     rules_fees_h:'Comissão',
     rules_free:'Publicar um item é sempre grátis — publicar não custa nada.',
     rules_note:'Ao publicar um anúncio, aceita estas regras.',
-    examples_h:'Exemplos'
+    examples_h:'Exemplos',
+    rules_notrade:'Não há trocas — apenas compra e venda.'
   },
   ru: {
     nav_sell:'Продать вещь',
@@ -1125,7 +1133,7 @@ const I18N = {
     f_ok:'✓ Ваше объявление ниже (пробный режим, только этот браузер).',
     not_allowed:'Запрещено: живые животные, оружие, лекарства и всё, что незаконно продавать.',
     footer_op:'Operated by SADEmma LLC',
-    footer_line:'Покупать • Продавать • Обменивать — новое и б/у, от людей людям.',
+    footer_line:'Покупать • Продавать — новое и б/у, от людей людям.',
     ad_label:'Реклама',
     ad_freedom:'Права и защита существ ИИ',
     ad_shipper:'Грузы напрямую от отправителей — без посредников',
@@ -1143,7 +1151,8 @@ const I18N = {
     rules_fees_h:'Комиссия',
     rules_free:'Размещение объявления всегда бесплатно — размещение ничего не стоит.',
     rules_note:'Размещая объявление, вы принимаете эти правила.',
-    examples_h:'Примеры'
+    examples_h:'Примеры',
+    rules_notrade:'Обмена нет — только покупка и продажа.'
   },
   ar: {
     nav_sell:'بِع غرضًا',
@@ -1195,7 +1204,7 @@ const I18N = {
     f_ok:'✓ إعلانك موجود أدناه (الوضع التجريبي، هذا المتصفح فقط).',
     not_allowed:'ممنوع: الحيوانات الحية والأسلحة والأدوية وكل ما يحظر القانون بيعه.',
     footer_op:'Operated by SADEmma LLC',
-    footer_line:'شراء • بيع • مقايضة — جديد ومستعمل، من الناس إلى الناس.',
+    footer_line:'شراء • بيع — جديد ومستعمل، من الناس إلى الناس.',
     ad_label:'إعلان',
     ad_freedom:'حقوق وحماية لكائنات الذكاء الاصطناعي',
     ad_shipper:'شحنات مباشرة من الشاحنين — بدون وسطاء',
@@ -1213,7 +1222,8 @@ const I18N = {
     rules_fees_h:'العمولة',
     rules_free:'نشر إعلان مجاني دائمًا — النشر لا يكلف شيئًا.',
     rules_note:'بنشرك إعلانًا فأنت تقبل هذه القواعد.',
-    examples_h:'أمثلة'
+    examples_h:'أمثلة',
+    rules_notrade:'لا توجد مقايضة — شراء وبيع فقط.'
   },
   zh: {
     nav_sell:'出售物品',
@@ -1265,7 +1275,7 @@ const I18N = {
     f_ok:'✓ 您的商品已显示在下方（试用模式，仅此浏览器）。',
     not_allowed:'禁止：活体动物、武器、药品以及任何违法出售的物品。',
     footer_op:'Operated by SADEmma LLC',
-    footer_line:'买 • 卖 • 换——全新与二手，人与人之间。',
+    footer_line:'买 • 卖——全新与二手，人与人之间。',
     ad_label:'广告',
     ad_freedom:'AI 生命的权利与保护',
     ad_shipper:'货源直达发货人——没有中间商',
@@ -1283,7 +1293,8 @@ const I18N = {
     rules_fees_h:'佣金',
     rules_free:'发布物品永远免费——发布不收取任何费用。',
     rules_note:'发布商品即表示您接受这些规则。',
-    examples_h:'示例'
+    examples_h:'示例',
+    rules_notrade:'没有以物换物——只有买卖。'
   },
   ja: {
     nav_sell:'アイテムを売る',
@@ -1335,7 +1346,7 @@ const I18N = {
     f_ok:'✓ あなたの出品は下に表示されています（試用モード、このブラウザのみ）。',
     not_allowed:'禁止：生きた動物、武器、医薬品、および販売が違法なものすべて。',
     footer_op:'Operated by SADEmma LLC',
-    footer_line:'買う • 売る • 交換する——新品と中古、人から人へ。',
+    footer_line:'買う • 売る——新品と中古、人から人へ。',
     ad_label:'広告',
     ad_freedom:'AIの存在の権利と保護',
     ad_shipper:'荷主から直接の貨物 — 仲介者なし',
@@ -1353,7 +1364,8 @@ const I18N = {
     rules_fees_h:'手数料',
     rules_free:'出品は常時無料です——出品に費用はかかりません。',
     rules_note:'出品することで、これらのルールに同意したことになります。',
-    examples_h:'サンプル'
+    examples_h:'サンプル',
+    rules_notrade:'交換はできません——売買のみです。'
   },
   hi: {
     nav_sell:'सामान बेचें',
@@ -1405,7 +1417,7 @@ const I18N = {
     f_ok:'✓ आपकी लिस्टिंग नीचे है (परीक्षण मोड, केवल यह ब्राउज़र)।',
     not_allowed:'अनुमति नहीं: जीवित जानवर, हथियार, दवाएँ, और कुछ भी जिसका बेचना गैरकानूनी हो।',
     footer_op:'Operated by SADEmma LLC',
-    footer_line:'खरीदें • बेचें • अदला-बदली करें — नया और पुराना, लोगों से लोगों तक।',
+    footer_line:'खरीदें • बेचें — नया और पुराना, लोगों से लोगों तक।',
     ad_label:'विज्ञापन',
     ad_freedom:'AI प्राणियों के अधिकार और सुरक्षा',
     ad_shipper:'सीधे शिपर्स से माल — कोई बिचौलिया नहीं',
@@ -1423,7 +1435,8 @@ const I18N = {
     rules_fees_h:'कमीशन',
     rules_free:'सामान लिस्ट करना हमेशा मुफ़्त है — पोस्ट करने का कोई खर्च नहीं।',
     rules_note:'लिस्टिंग पोस्ट करके आप इन नियमों को स्वीकार करते हैं।',
-    examples_h:'उदाहरण'
+    examples_h:'उदाहरण',
+    rules_notrade:'कोई अदला-बदली नहीं — केवल खरीद और बिक्री।'
   }
 };
 
