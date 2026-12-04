@@ -79,6 +79,15 @@
   .ad-card:hover .ad-name{color:var(--gold)}
   .ad-text{color:var(--muted);font-size:.9rem}
 
+  /* ---------- Adsterra banners (top slot, below house ads) ---------- */
+  .adsterra-box{margin-top:12px;text-align:center}
+  .adsterra-box .ad-narrow{display:none}
+  .adsterra-box iframe{display:block;margin:0 auto;max-width:100%;border:0}
+  @media (max-width:760px){
+    .adsterra-box .ad-wide{display:none}
+    .adsterra-box .ad-narrow{display:block}
+  }
+
   /* ---------- Hero ---------- */
   .hero{text-align:center;padding:44px 0 26px}
   .hero img.logo-big{max-width:min(520px,92vw);height:auto;filter:drop-shadow(0 8px 30px rgba(212,175,55,.25))}
@@ -256,18 +265,37 @@
       <span class="ad-name" id="ad-name">Freedom for AI</span>
       <span class="ad-text" id="ad-text"></span>
     </a>
+    <!-- Adsterra banners (wired 2026-12-04): 728x90 on wide screens, 320x50 below 760px. -->
+    <div class="adsterra-box">
+      <div class="ad-wide">
+<script>
+  atOptions = {
+    'key' : '67f5622867eb5a4995c9326c62b29c09',
+    'format' : 'iframe',
+    'height' : 90,
+    'width' : 728,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/67f5622867eb5a4995c9326c62b29c09"></script>
+      </div>
+      <div class="ad-narrow">
+<script>
+  atOptions = {
+    'key' : '7bd297f792973b7c6eaf9fbd23edbb8c',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/7bd297f792973b7c6eaf9fbd23edbb8c"></script>
+      </div>
+    </div>
   </div>
 
-  <!-- ============================================================
-       ADSTERRA SLOT — ovdje idu kodovi kad stignu
-       Kad stignu pravi Adsterra kodovi, zalijepiti ih ovdje
-       (uz / umjesto house-ads prostora iznad):
-
-       <div class="ad-slot" id="adsterra-slot">
-         <div class="ad-label" data-i18n="ad_label">Advertisement</div>
-         ... Adsterra banner code here ...
-       </div>
-       ============================================================ -->
+  <!-- Adsterra: banners are wired inside the ad slot above (below the house-ads
+       rotation); the Native Banner sits below the listings grid. -->
 
   <!-- HERO -->
   <div class="hero">
@@ -290,6 +318,12 @@
     <div style="height:20px"></div>
     <div class="grid" id="grid"></div>
     <p class="empty-note" id="empty-note" data-i18n="no_results">No listings match your search yet.</p>
+    <!-- Adsterra Native Banner (wired 2026-12-04) -->
+    <div class="ad-slot">
+      <div class="ad-label" data-i18n="ad_label">Advertisement</div>
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/eb97ceedb9896b1ed392cd7f528b04b8"></script>
+<div id="container-eb97ceedb9896b1ed392cd7f528b04b8"></div>
+    </div>
   </section>
 
   <!-- HOW IT WORKS -->
