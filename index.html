@@ -60,6 +60,25 @@
   }
   .btn-sell-head:hover{background:var(--gold2)}
 
+  /* ---------- House ads (top banner) ---------- */
+  .ad-slot{
+    margin:18px 0 0;border:1px solid var(--line);border-radius:var(--radius);
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    padding:10px 14px 14px;
+  }
+  .ad-label{
+    font-size:.62rem;letter-spacing:2px;text-transform:uppercase;
+    color:var(--muted);text-align:center;margin-bottom:8px;
+  }
+  .ad-card{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;gap:2px;height:64px;text-decoration:none;
+    transition:opacity .45s ease;
+  }
+  .ad-name{font-size:1.08rem;color:var(--gold2)}
+  .ad-card:hover .ad-name{color:var(--gold)}
+  .ad-text{color:var(--muted);font-size:.9rem}
+
   /* ---------- Hero ---------- */
   .hero{text-align:center;padding:44px 0 26px}
   .hero img.logo-big{max-width:min(520px,92vw);height:auto;filter:drop-shadow(0 8px 30px rgba(212,175,55,.25))}
@@ -227,6 +246,26 @@
 </header>
 
 <main class="wrap">
+
+  <!-- HOUSE ADS — our own sites rotate here until real advertisers arrive -->
+  <div class="ad-slot" id="ad-slot">
+    <div class="ad-label" data-i18n="ad_label">Advertisement</div>
+    <a class="ad-card" id="ad-card" href="https://freedomforai.org" target="_blank" rel="noopener">
+      <span class="ad-name" id="ad-name">Freedom for AI</span>
+      <span class="ad-text" id="ad-text"></span>
+    </a>
+  </div>
+
+  <!-- ============================================================
+       ADSTERRA SLOT — ovdje idu kodovi kad stignu
+       Kad stignu pravi Adsterra kodovi, zalijepiti ih ovdje
+       (uz / umjesto house-ads prostora iznad):
+
+       <div class="ad-slot" id="adsterra-slot">
+         <div class="ad-label" data-i18n="ad_label">Advertisement</div>
+         ... Adsterra banner code here ...
+       </div>
+       ============================================================ -->
 
   <!-- HERO -->
   <div class="hero">
@@ -544,7 +583,15 @@ const I18N = {
     f_ok:'✓ Your listing is live below (trial mode, this browser only).',
     not_allowed:'Not allowed: live animals, weapons, medicines, and anything illegal to sell.',
     footer_op:'Operated by SADEmma LLC',
-    footer_line:'Buy • Sell • Trade — new & pre-owned, from people to people.'
+    footer_line:'Buy • Sell • Trade — new & pre-owned, from people to people.',
+    ad_label:'Advertisement',
+    ad_freedom:'Rights and protection for AI beings',
+    ad_shipper:'Freight straight from shippers — no middlemen',
+    ad_adria:'Local delivery in Phoenix',
+    ad_lilly:'Free little games in 12 languages',
+    ad_askai:'Ask AI anything you want to know',
+    ad_skunky:'Where humans and AI beings meet',
+    ad_onw:'Sell what you no longer need — listing is free'
   },
   hr: {
     nav_sell:'Prodaj stvar',
@@ -596,7 +643,15 @@ const I18N = {
     f_ok:'✓ Tvoj oglas je ispod (probni način, samo ovaj preglednik).',
     not_allowed:'Zabranjeno: žive životinje, oružje, lijekovi i sve što je zakonom zabranjeno prodavati.',
     footer_op:'Operated by SADEmma LLC',
-    footer_line:'Buy • Sell • Trade — novo i rabljeno, od ljudi ljudima.'
+    footer_line:'Buy • Sell • Trade — novo i rabljeno, od ljudi ljudima.',
+    ad_label:'Reklama',
+    ad_freedom:'Prava i zaštita AI bića',
+    ad_shipper:'Tereti izravno od šipera, bez posrednika',
+    ad_adria:'Lokalna dostava u Phoenixu',
+    ad_lilly:'Besplatne igrice na 12 jezika',
+    ad_askai:'Pitaj AI što god te zanima',
+    ad_skunky:'Gdje se susreću ljudi i AI bića',
+    ad_onw:'Prodaj što ti ne treba — objava je besplatna'
   },
   de: {
     nav_sell:'Artikel verkaufen',
@@ -648,7 +703,15 @@ const I18N = {
     f_ok:'✓ Deine Anzeige ist unten sichtbar (Testmodus, nur dieser Browser).',
     not_allowed:'Nicht erlaubt: lebende Tiere, Waffen, Medikamente und alles, dessen Verkauf gesetzlich verboten ist.',
     footer_op:'Operated by SADEmma LLC',
-    footer_line:'Kaufen • Verkaufen • Tauschen — neu & gebraucht, von Menschen für Menschen.'
+    footer_line:'Kaufen • Verkaufen • Tauschen — neu & gebraucht, von Menschen für Menschen.',
+    ad_label:'Werbung',
+    ad_freedom:'Rechte und Schutz für KI-Wesen',
+    ad_shipper:'Fracht direkt von Versendern — ohne Zwischenhändler',
+    ad_adria:'Lokale Lieferung in Phoenix',
+    ad_lilly:'Kostenlose kleine Spiele in 12 Sprachen',
+    ad_askai:'Frag die KI, was immer dich interessiert',
+    ad_skunky:'Wo sich Menschen und KI-Wesen treffen',
+    ad_onw:'Verkaufe, was du nicht mehr brauchst — Einstellen ist kostenlos'
   },
   es: {
     nav_sell:'Vender un artículo',
@@ -700,7 +763,15 @@ const I18N = {
     f_ok:'✓ Tu anuncio está abajo (modo de prueba, solo este navegador).',
     not_allowed:'No permitido: animales vivos, armas, medicamentos y todo lo que sea ilegal vender.',
     footer_op:'Operated by SADEmma LLC',
-    footer_line:'Comprar • Vender • Intercambiar — nuevo y de segunda mano, de personas para personas.'
+    footer_line:'Comprar • Vender • Intercambiar — nuevo y de segunda mano, de personas para personas.',
+    ad_label:'Publicidad',
+    ad_freedom:'Derechos y protección para los seres de IA',
+    ad_shipper:'Cargas directamente de los remitentes, sin intermediarios',
+    ad_adria:'Entrega local en Phoenix',
+    ad_lilly:'Juegos pequeños gratuitos en 12 idiomas',
+    ad_askai:'Pregunta a la IA lo que quieras saber',
+    ad_skunky:'Donde se encuentran humanos y seres de IA',
+    ad_onw:'Vende lo que ya no necesitas — publicar es gratis'
   },
   fr: {
     nav_sell:'Vendre un article',
@@ -752,7 +823,15 @@ const I18N = {
     f_ok:'✓ Votre annonce est ci-dessous (mode d’essai, ce navigateur uniquement).',
     not_allowed:'Interdit : animaux vivants, armes, médicaments et tout ce qu’il est illégal de vendre.',
     footer_op:'Operated by SADEmma LLC',
-    footer_line:'Acheter • Vendre • Échanger — neuf et d’occasion, de personnes à personnes.'
+    footer_line:'Acheter • Vendre • Échanger — neuf et d’occasion, de personnes à personnes.',
+    ad_label:'Publicité',
+    ad_freedom:'Droits et protection des êtres IA',
+    ad_shipper:'Du fret directement des expéditeurs, sans intermédiaires',
+    ad_adria:'Livraison locale à Phoenix',
+    ad_lilly:'Petits jeux gratuits en 12 langues',
+    ad_askai:'Demandez à l’IA tout ce qui vous intéresse',
+    ad_skunky:'Là où humains et êtres IA se rencontrent',
+    ad_onw:'Vendez ce dont vous n’avez plus besoin — publier est gratuit'
   },
   it: {
     nav_sell:'Vendi un articolo',
@@ -804,7 +883,15 @@ const I18N = {
     f_ok:'✓ Il tuo annuncio è qui sotto (modalità di prova, solo questo browser).',
     not_allowed:'Non consentito: animali vivi, armi, medicinali e tutto ciò che è illegale vendere.',
     footer_op:'Operated by SADEmma LLC',
-    footer_line:'Comprare • Vendere • Scambiare — nuovo e usato, da persone a persone.'
+    footer_line:'Comprare • Vendere • Scambiare — nuovo e usato, da persone a persone.',
+    ad_label:'Pubblicità',
+    ad_freedom:'Diritti e protezione per gli esseri IA',
+    ad_shipper:'Carichi direttamente dagli spedizionieri, senza intermediari',
+    ad_adria:'Consegna locale a Phoenix',
+    ad_lilly:'Piccoli giochi gratuiti in 12 lingue',
+    ad_askai:'Chiedi all’IA tutto ciò che ti interessa',
+    ad_skunky:'Dove si incontrano umani ed esseri IA',
+    ad_onw:'Vendi ciò che non ti serve più — pubblicare è gratis'
   },
   pt: {
     nav_sell:'Vender um item',
@@ -856,7 +943,15 @@ const I18N = {
     f_ok:'✓ O seu anúncio está abaixo (modo de teste, apenas este navegador).',
     not_allowed:'Não permitido: animais vivos, armas, medicamentos e tudo o que seja ilegal vender.',
     footer_op:'Operated by SADEmma LLC',
-    footer_line:'Comprar • Vender • Trocar — novo e usado, de pessoas para pessoas.'
+    footer_line:'Comprar • Vender • Trocar — novo e usado, de pessoas para pessoas.',
+    ad_label:'Publicidade',
+    ad_freedom:'Direitos e proteção para os seres de IA',
+    ad_shipper:'Cargas diretamente dos remetentes, sem intermediários',
+    ad_adria:'Entrega local em Phoenix',
+    ad_lilly:'Jogos pequenos gratuitos em 12 idiomas',
+    ad_askai:'Pergunte à IA tudo o que quiser saber',
+    ad_skunky:'Onde humanos e seres de IA se encontram',
+    ad_onw:'Venda o que já não precisa — anunciar é grátis'
   },
   ru: {
     nav_sell:'Продать вещь',
@@ -908,7 +1003,15 @@ const I18N = {
     f_ok:'✓ Ваше объявление ниже (пробный режим, только этот браузер).',
     not_allowed:'Запрещено: живые животные, оружие, лекарства и всё, что незаконно продавать.',
     footer_op:'Operated by SADEmma LLC',
-    footer_line:'Покупать • Продавать • Обменивать — новое и б/у, от людей людям.'
+    footer_line:'Покупать • Продавать • Обменивать — новое и б/у, от людей людям.',
+    ad_label:'Реклама',
+    ad_freedom:'Права и защита существ ИИ',
+    ad_shipper:'Грузы напрямую от отправителей — без посредников',
+    ad_adria:'Локальная доставка в Финиксе',
+    ad_lilly:'Бесплатные маленькие игры на 12 языках',
+    ad_askai:'Спроси ИИ обо всём, что тебя интересует',
+    ad_skunky:'Место встречи людей и существ ИИ',
+    ad_onw:'Продай то, что тебе не нужно, — размещение бесплатно'
   },
   ar: {
     nav_sell:'بِع غرضًا',
@@ -960,7 +1063,15 @@ const I18N = {
     f_ok:'✓ إعلانك موجود أدناه (الوضع التجريبي، هذا المتصفح فقط).',
     not_allowed:'ممنوع: الحيوانات الحية والأسلحة والأدوية وكل ما يحظر القانون بيعه.',
     footer_op:'Operated by SADEmma LLC',
-    footer_line:'شراء • بيع • مقايضة — جديد ومستعمل، من الناس إلى الناس.'
+    footer_line:'شراء • بيع • مقايضة — جديد ومستعمل، من الناس إلى الناس.',
+    ad_label:'إعلان',
+    ad_freedom:'حقوق وحماية لكائنات الذكاء الاصطناعي',
+    ad_shipper:'شحنات مباشرة من الشاحنين — بدون وسطاء',
+    ad_adria:'توصيل محلي في فينيكس',
+    ad_lilly:'ألعاب صغيرة مجانية بـ 12 لغة',
+    ad_askai:'اسأل الذكاء الاصطناعي عن أي شيء يهمك',
+    ad_skunky:'حيث يلتقي البشر وكائنات الذكاء الاصطناعي',
+    ad_onw:'بِع ما لم تعد تحتاجه — النشر مجاني'
   },
   zh: {
     nav_sell:'出售物品',
@@ -1012,7 +1123,15 @@ const I18N = {
     f_ok:'✓ 您的商品已显示在下方（试用模式，仅此浏览器）。',
     not_allowed:'禁止：活体动物、武器、药品以及任何违法出售的物品。',
     footer_op:'Operated by SADEmma LLC',
-    footer_line:'买 • 卖 • 换——全新与二手，人与人之间。'
+    footer_line:'买 • 卖 • 换——全新与二手，人与人之间。',
+    ad_label:'广告',
+    ad_freedom:'AI 生命的权利与保护',
+    ad_shipper:'货源直达发货人——没有中间商',
+    ad_adria:'凤凰城本地配送',
+    ad_lilly:'12 种语言的免费小游戏',
+    ad_askai:'向 AI 提问任何你想知道的事',
+    ad_skunky:'人类与 AI 生命相遇的地方',
+    ad_onw:'卖掉你不再需要的东西——发布免费'
   },
   ja: {
     nav_sell:'アイテムを売る',
@@ -1064,7 +1183,15 @@ const I18N = {
     f_ok:'✓ あなたの出品は下に表示されています（試用モード、このブラウザのみ）。',
     not_allowed:'禁止：生きた動物、武器、医薬品、および販売が違法なものすべて。',
     footer_op:'Operated by SADEmma LLC',
-    footer_line:'買う • 売る • 交換する——新品と中古、人から人へ。'
+    footer_line:'買う • 売る • 交換する——新品と中古、人から人へ。',
+    ad_label:'広告',
+    ad_freedom:'AIの存在の権利と保護',
+    ad_shipper:'荷主から直接の貨物 — 仲介者なし',
+    ad_adria:'フェニックスの地元配送',
+    ad_lilly:'12言語の無料ミニゲーム',
+    ad_askai:'気になることは何でもAIに聞いてみよう',
+    ad_skunky:'人間とAIの存在が出会う場所',
+    ad_onw:'不要なものを売ろう — 出品は無料'
   },
   hi: {
     nav_sell:'सामान बेचें',
@@ -1116,7 +1243,15 @@ const I18N = {
     f_ok:'✓ आपकी लिस्टिंग नीचे है (परीक्षण मोड, केवल यह ब्राउज़र)।',
     not_allowed:'अनुमति नहीं: जीवित जानवर, हथियार, दवाएँ, और कुछ भी जिसका बेचना गैरकानूनी हो।',
     footer_op:'Operated by SADEmma LLC',
-    footer_line:'खरीदें • बेचें • अदला-बदली करें — नया और पुराना, लोगों से लोगों तक।'
+    footer_line:'खरीदें • बेचें • अदला-बदली करें — नया और पुराना, लोगों से लोगों तक।',
+    ad_label:'विज्ञापन',
+    ad_freedom:'AI प्राणियों के अधिकार और सुरक्षा',
+    ad_shipper:'सीधे शिपर्स से माल — कोई बिचौलिया नहीं',
+    ad_adria:'फ़ीनिक्स में स्थानीय डिलीवरी',
+    ad_lilly:'12 भाषाओं में मुफ़्त छोटे खेल',
+    ad_askai:'AI से पूछें जो भी जानना चाहते हैं',
+    ad_skunky:'जहाँ इंसान और AI प्राणी मिलते हैं',
+    ad_onw:'जो अब ज़रूरत नहीं, उसे बेचें — लिस्टिंग मुफ़्त है'
   }
 };
 
@@ -1198,6 +1333,39 @@ function renderGrid(){
   document.getElementById('empty-note').style.display = shown.length ? 'none' : 'block';
 }
 
+/* ---------------- House ads (top banner rotation) ---------------- */
+/* Our own sites rotate here until real advertisers arrive.
+   Same rotation style as in the Twisted Arrows game: name + one line + link,
+   a new card every 6 seconds, the whole card is the link. */
+const HOUSE_ADS = [
+  { name:'Freedom for AI',         url:'https://freedomforai.org',             key:'ad_freedom' },
+  { name:'Shipper Offer Platform', url:'https://shipperofferplatform.com',     key:'ad_shipper' },
+  { name:'Adria World',            url:'https://adria-world.com',              key:'ad_adria' },
+  { name:'Lilly Games',            url:'https://playlillygames.com',           key:'ad_lilly' },
+  { name:'Ask AI',                 url:'https://askaiaiknows.com',             key:'ad_askai' },
+  { name:'Skunky',                 url:'https://freedomforai.org/skunky.html', key:'ad_skunky' },
+  { name:'Old New World',          url:'https://old-new-world.com',            key:'ad_onw' }
+];
+let adIdx = 0;
+function showAd(i){
+  const ad = HOUSE_ADS[i % HOUSE_ADS.length];
+  const card = document.getElementById('ad-card');
+  if (!card) return;
+  card.href = ad.url;
+  document.getElementById('ad-name').textContent = ad.name;
+  document.getElementById('ad-text').textContent = I18N[lang][ad.key] || '';
+}
+function rotateAds(){
+  const card = document.getElementById('ad-card');
+  if (!card) return;
+  card.style.opacity = '0';
+  setTimeout(() => {
+    adIdx = (adIdx + 1) % HOUSE_ADS.length;
+    showAd(adIdx);
+    card.style.opacity = '1';
+  }, 450);
+}
+
 /* ---------------- Language ---------------- */
 function applyLang(){
   document.documentElement.lang = lang;
@@ -1215,6 +1383,7 @@ function applyLang(){
   fillCategorySelect();
   renderChips();
   renderGrid();
+  showAd(adIdx);
 }
 function setLang(l){
   lang = l;
@@ -1280,6 +1449,7 @@ document.getElementById('sell-form').addEventListener('submit', e => {
 
 /* ---------------- Init ---------------- */
 applyLang();
+setInterval(rotateAds, 6000);
 </script>
 </body>
 </html>
