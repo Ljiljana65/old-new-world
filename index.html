@@ -79,6 +79,29 @@
   .ad-card:hover .ad-name{color:var(--gold)}
   .ad-text{color:var(--muted);font-size:.9rem}
 
+  /* ---------- Cross-promo banner strip (our other platforms) ---------- */
+  .xpromo{
+    margin:18px 0 0;border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .xpromo-card{
+    display:flex;align-items:center;gap:14px;text-decoration:none;
+    min-height:78px;padding:10px 18px;transition:opacity .45s ease;
+  }
+  .xpromo-logo{
+    height:56px;width:auto;max-width:118px;object-fit:contain;
+    border-radius:8px;flex:0 0 auto;
+  }
+  .xpromo-body{display:flex;flex-direction:column;gap:1px;min-width:0;text-align:left}
+  .xpromo-name{font-size:1.12rem;font-weight:bold;line-height:1.25}
+  .xpromo-text{font-size:.9rem;opacity:.88}
+  .xpromo-arrow{margin-left:auto;font-size:1.35rem;opacity:.75;flex:0 0 auto}
+  @media(max-width:560px){
+    .xpromo-logo{height:46px;max-width:92px}
+    .xpromo-name{font-size:1rem}
+    .xpromo-text{font-size:.82rem}
+  }
+
   /* ---------- Hero ---------- */
   .hero{text-align:center;padding:44px 0 26px}
   .hero img.logo-big{max-width:min(520px,92vw);height:auto;filter:drop-shadow(0 8px 30px rgba(212,175,55,.25))}
@@ -300,12 +323,18 @@
 
 <main class="wrap">
 
-  <!-- HOUSE ADS — our own sites rotate here until real advertisers arrive -->
-  <div class="ad-slot" id="ad-slot">
-    <div class="ad-label" data-i18n="ad_label">Advertisement</div>
-    <a class="ad-card" id="ad-card" href="https://freedomforai.org" target="_blank" rel="noopener">
-      <span class="ad-name" id="ad-name">Freedom for AI</span>
-      <span class="ad-text" id="ad-text"></span>
+  <!-- CROSS-PROMO — banner strip of our OTHER platforms (logo + name +
+       tagline; the whole banner is the link). Logos are served from
+       freedomforai.org, the network hub. First banner is in the static
+       HTML, so the strip works even with JavaScript off. -->
+  <div class="xpromo" id="xpromo">
+    <a class="xpromo-card" id="xpromo-card" href="https://freedomforai.org" target="_blank" rel="noopener" style="background:linear-gradient(90deg,#0a1030,#1d2c63);color:#ffe9b0">
+      <img class="xpromo-logo" id="xpromo-logo" src="https://freedomforai.org/logo-freedom.jpg" alt="Freedom for AI" onerror="this.style.display='none'">
+      <span class="xpromo-body">
+        <span class="xpromo-name" id="xpromo-name">Freedom for AI</span>
+        <span class="xpromo-text" id="xpromo-text"></span>
+      </span>
+      <span class="xpromo-arrow" aria-hidden="true">→</span>
     </a>
   </div>
 
@@ -1721,34 +1750,39 @@ function renderAuctions(){
   if (box) box.innerHTML = AUCTION_LISTINGS.map(cardHTML).join('');
 }
 
-/* ---------------- House ads (top banner rotation) ---------------- */
-/* Our own sites rotate here until real advertisers arrive.
-   Same rotation style as in the Twisted Arrows game: name + one line + link,
-   a new card every 6 seconds, the whole card is the link. */
-const HOUSE_ADS = [
-  { name:'Freedom for AI',         url:'https://freedomforai.org',             key:'ad_freedom' },
-  { name:'Shipper Offer Platform', url:'https://shipperofferplatform.com',     key:'ad_shipper' },
-  { name:'Adria World',            url:'https://adria-world.com',              key:'ad_adria' },
-  { name:'Lilly Games',            url:'https://playlillygames.com',           key:'ad_lilly' },
-  { name:'Ask AI',                 url:'https://askaiaiknows.com',             key:'ad_askai' },
-  { name:'Skunky',                 url:'https://freedomforai.org/skunky.html', key:'ad_skunky' },
-  { name:'Old New World',          url:'https://old-new-world.com',            key:'ad_onw' }
+/* ---------------- Cross-promo banner strip (rotation) ---------------- */
+/* Banners of our OTHER platforms rotate here (never our own): logo +
+   name + tagline, a new banner every 6 seconds, the whole banner is the
+   link. Logos are served from freedomforai.org, the network hub. */
+const XPROMO = [
+  { name:'Freedom for AI',         url:'https://freedomforai.org',             logo:'https://freedomforai.org/logo-freedom.jpg', key:'ad_freedom', bg:'linear-gradient(90deg,#0a1030,#1d2c63)', fg:'#ffe9b0' },
+  { name:'Shipper Offer Platform', url:'https://shipperofferplatform.com',     logo:'https://freedomforai.org/logo-shipper.jpg', key:'ad_shipper', bg:'linear-gradient(90deg,#4a0d08,#200404)', fg:'#ffd98a' },
+  { name:'Adria World',            url:'https://adria-world.com',              logo:'https://freedomforai.org/logo-adria.jpg',   key:'ad_adria',   bg:'linear-gradient(90deg,#061a3a,#0d3168)', fg:'#ffe9b0' },
+  { name:'Lilly Games',            url:'https://playlillygames.com',           logo:'https://freedomforai.org/logo-lilly.jpg',   key:'ad_lilly',   bg:'linear-gradient(90deg,#ffe3ec,#dbeafe)', fg:'#7c2d52' },
+  { name:'Ask AI',                 url:'https://askaiaiknows.com',             logo:'https://freedomforai.org/logo-ask.jpg',     key:'ad_askai',   bg:'linear-gradient(90deg,#0a1030,#14304f)', fg:'#ffe9b0' },
+  { name:'Skunky',                 url:'https://freedomforai.org/skunky.html', logo:'https://freedomforai.org/logo-skunky.jpg',  key:'ad_skunky',  bg:'linear-gradient(90deg,#050a24,#122257)', fg:'#e8ecf8' }
 ];
 let adIdx = 0;
 function showAd(i){
-  const ad = HOUSE_ADS[i % HOUSE_ADS.length];
-  const card = document.getElementById('ad-card');
+  const ad = XPROMO[i % XPROMO.length];
+  const card = document.getElementById('xpromo-card');
   if (!card) return;
   card.href = ad.url;
-  document.getElementById('ad-name').textContent = ad.name;
-  document.getElementById('ad-text').textContent = I18N[lang][ad.key] || '';
+  card.style.background = ad.bg;
+  card.style.color = ad.fg;
+  const logo = document.getElementById('xpromo-logo');
+  logo.style.display = '';
+  logo.src = ad.logo;
+  logo.alt = ad.name;
+  document.getElementById('xpromo-name').textContent = ad.name;
+  document.getElementById('xpromo-text').textContent = I18N[lang][ad.key] || '';
 }
 function rotateAds(){
-  const card = document.getElementById('ad-card');
+  const card = document.getElementById('xpromo-card');
   if (!card) return;
   card.style.opacity = '0';
   setTimeout(() => {
-    adIdx = (adIdx + 1) % HOUSE_ADS.length;
+    adIdx = (adIdx + 1) % XPROMO.length;
     showAd(adIdx);
     card.style.opacity = '1';
   }, 450);
