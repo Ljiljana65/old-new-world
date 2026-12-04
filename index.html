@@ -224,6 +224,9 @@
   footer p{color:var(--muted);font-size:.85rem;margin-top:6px}
   .paypal-note{margin-top:10px;color:var(--muted);font-size:.92rem}
   .paypal-badge{display:inline-block;background:#ffc439;color:#003087;font-weight:800;font-style:italic;padding:1px 8px;border-radius:6px;font-size:.85rem;margin-right:4px}
+  .paypal-pay{margin-top:8px;color:var(--muted);font-size:.92rem}
+  .paypal-email{color:var(--gold2);font-weight:700}
+  .paypal-btn{display:inline-block;margin-top:10px;background:#ffc439;color:#003087;font-weight:800;padding:8px 16px;border-radius:8px;text-decoration:none;font-size:.92rem}
 </style>
 </head>
 <body>
@@ -357,8 +360,10 @@
         <span class="ico">🛡️</span>
         <h3 data-i18n="p1_h">Escrow payments</h3>
         <p data-i18n="p1_p">The buyer's payment stays with the platform until the buyer confirms the item arrived as described. No confirmation — no payout.</p>
-        <!-- PAYPAL LINK: ovdje ide paypal.me poveznica poslovnog računa kad se potvrdi -->
+        <!-- PayPal: poslovni PayPal.Me ne postoji; plaća se na email adresu poslovnog računa -->
         <p class="paypal-note"><span class="paypal-badge">PayPal</span><span data-i18n="paypal_note">Payments are made securely through PayPal, to the SADEmma LLC business account.</span></p>
+        <p class="paypal-pay"><span data-i18n="paypal_email_label">Pay via PayPal to:</span> <span class="paypal-email">SADEmma.LLC@proton.me</span></p>
+        <a class="paypal-btn" href="https://www.paypal.com/myaccount/transfer/homepage" target="_blank" rel="noopener" data-i18n="paypal_button">Pay with PayPal</a>
       </div>
       <div class="panel">
         <span class="ico">⭐</span>
@@ -632,7 +637,9 @@ const I18N = {
     ad_skunky:'Where humans and AI beings meet',
     ad_onw:'Sell what you no longer need — listing is free',
     visits_label:'Visits',
-    paypal_note:'Payments are made securely through PayPal, to the SADEmma LLC business account.'
+    paypal_note:'Payments are made securely through PayPal, to the SADEmma LLC business account.',
+    paypal_email_label:'Pay via PayPal to:',
+    paypal_button:'Pay with PayPal'
   },
   hr: {
     nav_sell:'Prodaj stvar',
@@ -694,7 +701,9 @@ const I18N = {
     ad_skunky:'Gdje se susreću ljudi i AI bića',
     ad_onw:'Prodaj što ti ne treba — objava je besplatna',
     visits_label:'Posjete',
-    paypal_note:'Plaćanja idu sigurno preko PayPala, na poslovni račun SADEmma LLC.'
+    paypal_note:'Plaćanja idu sigurno preko PayPala, na poslovni račun SADEmma LLC.',
+    paypal_email_label:'Uplata PayPalom na:',
+    paypal_button:'Plati PayPalom'
   },
   de: {
     nav_sell:'Artikel verkaufen',
@@ -756,7 +765,9 @@ const I18N = {
     ad_skunky:'Wo sich Menschen und KI-Wesen treffen',
     ad_onw:'Verkaufe, was du nicht mehr brauchst — Einstellen ist kostenlos',
     visits_label:'Besuche',
-    paypal_note:'Zahlungen laufen sicher über PayPal, auf das Geschäftskonto der SADEmma LLC.'
+    paypal_note:'Zahlungen laufen sicher über PayPal, auf das Geschäftskonto der SADEmma LLC.',
+    paypal_email_label:'Per PayPal zahlen an:',
+    paypal_button:'Mit PayPal zahlen'
   },
   es: {
     nav_sell:'Vender un artículo',
@@ -818,7 +829,9 @@ const I18N = {
     ad_skunky:'Donde se encuentran humanos y seres de IA',
     ad_onw:'Vende lo que ya no necesitas — publicar es gratis',
     visits_label:'Visitas',
-    paypal_note:'Los pagos se realizan de forma segura a través de PayPal, a la cuenta comercial de SADEmma LLC.'
+    paypal_note:'Los pagos se realizan de forma segura a través de PayPal, a la cuenta comercial de SADEmma LLC.',
+    paypal_email_label:'Paga con PayPal a:',
+    paypal_button:'Pagar con PayPal'
   },
   fr: {
     nav_sell:'Vendre un article',
@@ -880,7 +893,9 @@ const I18N = {
     ad_skunky:'Là où humains et êtres IA se rencontrent',
     ad_onw:'Vendez ce dont vous n’avez plus besoin — publier est gratuit',
     visits_label:'Visites',
-    paypal_note:'Les paiements passent en toute sécurité par PayPal, vers le compte professionnel de SADEmma LLC.'
+    paypal_note:'Les paiements passent en toute sécurité par PayPal, vers le compte professionnel de SADEmma LLC.',
+    paypal_email_label:'Payez via PayPal à :',
+    paypal_button:'Payer avec PayPal'
   },
   it: {
     nav_sell:'Vendi un articolo',
@@ -942,7 +957,9 @@ const I18N = {
     ad_skunky:'Dove si incontrano umani ed esseri IA',
     ad_onw:'Vendi ciò che non ti serve più — pubblicare è gratis',
     visits_label:'Visite',
-    paypal_note:'I pagamenti avvengono in modo sicuro tramite PayPal, sul conto aziendale di SADEmma LLC.'
+    paypal_note:'I pagamenti avvengono in modo sicuro tramite PayPal, sul conto aziendale di SADEmma LLC.',
+    paypal_email_label:'Paga con PayPal a:',
+    paypal_button:'Paga con PayPal'
   },
   pt: {
     nav_sell:'Vender um item',
@@ -1004,7 +1021,9 @@ const I18N = {
     ad_skunky:'Onde humanos e seres de IA se encontram',
     ad_onw:'Venda o que já não precisa — anunciar é grátis',
     visits_label:'Visitas',
-    paypal_note:'Os pagamentos são feitos com segurança pelo PayPal, para a conta comercial da SADEmma LLC.'
+    paypal_note:'Os pagamentos são feitos com segurança pelo PayPal, para a conta comercial da SADEmma LLC.',
+    paypal_email_label:'Pague com PayPal para:',
+    paypal_button:'Pagar com PayPal'
   },
   ru: {
     nav_sell:'Продать вещь',
@@ -1066,7 +1085,9 @@ const I18N = {
     ad_skunky:'Место встречи людей и существ ИИ',
     ad_onw:'Продай то, что тебе не нужно, — размещение бесплатно',
     visits_label:'Посещения',
-    paypal_note:'Платежи проходят безопасно через PayPal, на бизнес-счёт SADEmma LLC.'
+    paypal_note:'Платежи проходят безопасно через PayPal, на бизнес-счёт SADEmma LLC.',
+    paypal_email_label:'Оплата через PayPal на:',
+    paypal_button:'Оплатить через PayPal'
   },
   ar: {
     nav_sell:'بِع غرضًا',
@@ -1128,7 +1149,9 @@ const I18N = {
     ad_skunky:'حيث يلتقي البشر وكائنات الذكاء الاصطناعي',
     ad_onw:'بِع ما لم تعد تحتاجه — النشر مجاني',
     visits_label:'الزيارات',
-    paypal_note:'تتم المدفوعات بأمان عبر PayPal، إلى حساب SADEmma LLC التجاري.'
+    paypal_note:'تتم المدفوعات بأمان عبر PayPal، إلى حساب SADEmma LLC التجاري.',
+    paypal_email_label:'ادفع عبر PayPal إلى:',
+    paypal_button:'ادفع عبر PayPal'
   },
   zh: {
     nav_sell:'出售物品',
@@ -1190,7 +1213,9 @@ const I18N = {
     ad_skunky:'人类与 AI 生命相遇的地方',
     ad_onw:'卖掉你不再需要的东西——发布免费',
     visits_label:'访问量',
-    paypal_note:'付款通过 PayPal 安全进行，收款方为 SADEmma LLC 企业账户。'
+    paypal_note:'付款通过 PayPal 安全进行，收款方为 SADEmma LLC 企业账户。',
+    paypal_email_label:'通过 PayPal 付款至：',
+    paypal_button:'使用 PayPal 付款'
   },
   ja: {
     nav_sell:'アイテムを売る',
@@ -1252,7 +1277,9 @@ const I18N = {
     ad_skunky:'人間とAIの存在が出会う場所',
     ad_onw:'不要なものを売ろう — 出品は無料',
     visits_label:'訪問数',
-    paypal_note:'お支払いは PayPal を通じて安全に行われ、SADEmma LLC のビジネスアカウントが受け取ります。'
+    paypal_note:'お支払いは PayPal を通じて安全に行われ、SADEmma LLC のビジネスアカウントが受け取ります。',
+    paypal_email_label:'PayPal でのお支払い先：',
+    paypal_button:'PayPal で支払う'
   },
   hi: {
     nav_sell:'सामान बेचें',
@@ -1314,7 +1341,9 @@ const I18N = {
     ad_skunky:'जहाँ इंसान और AI प्राणी मिलते हैं',
     ad_onw:'जो अब ज़रूरत नहीं, उसे बेचें — लिस्टिंग मुफ़्त है',
     visits_label:'विज़िट',
-    paypal_note:'भुगतान PayPal के माध्यम से सुरक्षित रूप से SADEmma LLC के व्यावसायिक खाते में किए जाते हैं।'
+    paypal_note:'भुगतान PayPal के माध्यम से सुरक्षित रूप से SADEmma LLC के व्यावसायिक खाते में किए जाते हैं।',
+    paypal_email_label:'PayPal से भुगतान करें:',
+    paypal_button:'PayPal से भुगतान करें'
   }
 };
 
