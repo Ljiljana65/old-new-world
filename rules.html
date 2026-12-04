@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seller rules — Old New World</title>
+<meta name="description" content="Seller rules for Old New World (old-new-world.com) — free listing, 7% / 3% commission only when your item sells, escrow protection, and what is not allowed.">
+<style>
+  :root{
+    --bg:#0b0e1a;
+    --bg2:#11152a;
+    --card:#161b36;
+    --card2:#1c2242;
+    --gold:#d4af37;
+    --gold2:#f0d47a;
+    --gold-dim:#8a7326;
+    --text:#f2ead2;
+    --muted:#b9b294;
+    --line:#2a3054;
+    --ok:#57c785;
+    --danger:#e06c5c;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:radial-gradient(1200px 600px at 50% -100px,#1d2450 0%,var(--bg) 55%);
+    color:var(--text);
+    font-family:Georgia,'Times New Roman',serif;
+    line-height:1.55;
+    min-height:100vh;
+  }
+  a{color:var(--gold2)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,14,26,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-in{display:flex;align-items:center;gap:12px;padding:10px 0}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .brand img{height:46px;width:auto;border-radius:8px}
+  .brand .bname{font-size:1.15rem;color:var(--gold2);letter-spacing:.5px;line-height:1.1}
+  .brand .bsub{font-size:.68rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+  .spacer{flex:1}
+  .lang-select{
+    background:var(--card);border:1px solid var(--gold-dim);border-radius:999px;
+    color:var(--text);padding:7px 12px;font-family:inherit;font-size:.85rem;cursor:pointer;outline:0;
+    max-width:160px;
+  }
+  .lang-select:focus{border-color:var(--gold)}
+  [dir="rtl"] .badge{left:auto;right:8px}
+  [dir="rtl"] .chip .ico{margin-right:0;margin-left:6px}
+  .btn-sell-head{
+    background:var(--gold);color:#141414;border:0;border-radius:999px;
+    padding:8px 16px;font-family:inherit;font-weight:bold;font-size:.9rem;cursor:pointer;
+    text-decoration:none;white-space:nowrap;
+  }
+  .btn-sell-head:hover{background:var(--gold2)}
+
+  /* ---------- House ads (top banner) ---------- */
+  .ad-slot{
+    margin:18px 0 0;border:1px solid var(--line);border-radius:var(--radius);
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    padding:10px 14px 14px;
+  }
+  .ad-label{
+    font-size:.62rem;letter-spacing:2px;text-transform:uppercase;
+    color:var(--muted);text-align:center;margin-bottom:8px;
+  }
+  .ad-card{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;gap:2px;height:64px;text-decoration:none;
+    transition:opacity .45s ease;
+  }
+  .ad-name{font-size:1.08rem;color:var(--gold2)}
+  .ad-card:hover .ad-name{color:var(--gold)}
+  .ad-text{color:var(--muted);font-size:.9rem}
+
+  /* ---------- Hero ---------- */
+  .hero{text-align:center;padding:44px 0 26px}
+  .hero img.logo-big{max-width:min(520px,92vw);height:auto;filter:drop-shadow(0 8px 30px rgba(212,175,55,.25))}
+  .hero h1{font-size:clamp(1.5rem,4.5vw,2.3rem);color:var(--gold2);margin:18px 0 8px;font-weight:normal}
+  .hero p{color:var(--muted);max-width:620px;margin:0 auto 22px;font-size:clamp(.95rem,2.6vw,1.08rem)}
+  .search-bar{
+    display:flex;gap:8px;max-width:640px;margin:0 auto;
+    background:var(--card);border:1px solid var(--gold-dim);border-radius:999px;padding:6px;
+  }
+  .search-bar input{
+    flex:1;background:transparent;border:0;outline:0;color:var(--text);
+    font-family:inherit;font-size:1rem;padding:8px 14px;min-width:0;
+  }
+  .search-bar input::placeholder{color:var(--muted)}
+  .search-bar button{
+    background:var(--gold);color:#141414;border:0;border-radius:999px;
+    padding:10px 22px;font-family:inherit;font-weight:bold;cursor:pointer;font-size:.95rem;
+  }
+  .search-bar button:hover{background:var(--gold2)}
+  .hero .free-note{margin-top:14px;font-size:.9rem;color:var(--ok)}
+
+  /* ---------- Sections ---------- */
+  section{padding:30px 0}
+  h2.sec{
+    font-size:clamp(1.25rem,3.4vw,1.7rem);color:var(--gold2);font-weight:normal;
+    text-align:center;margin-bottom:6px;
+  }
+  .sec-sub{text-align:center;color:var(--muted);margin-bottom:20px;font-size:.95rem}
+  .gold-rule{width:70px;height:2px;background:var(--gold);margin:10px auto 0;border-radius:2px;opacity:.7}
+
+  /* ---------- Categories ---------- */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .chip{
+    background:var(--card);border:1px solid var(--line);color:var(--text);
+    border-radius:999px;padding:8px 16px;font-family:inherit;font-size:.92rem;cursor:pointer;
+  }
+  .chip:hover{border-color:var(--gold-dim)}
+  .chip.active{background:var(--gold);color:#141414;border-color:var(--gold);font-weight:bold}
+  .chip .ico{margin-right:6px}
+
+  /* ---------- Listings grid ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+  .card{
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .card:hover{border-color:var(--gold-dim)}
+  .thumb{
+    height:130px;display:flex;align-items:center;justify-content:center;
+    font-size:3.4rem;background:radial-gradient(200px 120px at 50% 40%,#2a3160,#141a38);
+    border-bottom:1px solid var(--line);position:relative;
+  }
+  .badge{
+    position:absolute;top:8px;left:8px;font-size:.66rem;letter-spacing:1px;text-transform:uppercase;
+    background:rgba(11,14,26,.85);color:var(--gold2);border:1px solid var(--gold-dim);
+    padding:3px 8px;border-radius:999px;
+  }
+  .badge.mine{background:var(--ok);color:#0c2417;border-color:var(--ok);font-weight:bold}
+  .card-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .card h3{font-size:1.02rem;font-weight:normal;color:var(--text)}
+  .price{color:var(--gold2);font-size:1.15rem}
+  .meta{color:var(--muted);font-size:.82rem;display:flex;justify-content:space-between;gap:8px}
+  .card .desc{color:var(--muted);font-size:.86rem;flex:1}
+  .empty-note{text-align:center;color:var(--muted);padding:26px 0;display:none}
+
+  /* ---------- Examples (demo listings, smaller block) ---------- */
+  .examples-h{
+    text-align:center;color:var(--gold2);font-weight:normal;
+    font-size:1.05rem;letter-spacing:1px;text-transform:uppercase;
+    margin:28px 0 12px;
+  }
+  .grid.small{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+  .grid.small .thumb{height:82px;font-size:2.1rem}
+  .grid.small .card-body{padding:9px 11px 11px;gap:4px}
+  .grid.small .card h3{font-size:.9rem}
+  .grid.small .price{font-size:1rem}
+  .grid.small .meta{font-size:.74rem}
+  .grid.small .desc{font-size:.78rem}
+  .grid.small .badge{font-size:.58rem;padding:2px 6px}
+
+  /* ---------- Steps / info cards ---------- */
+  .cols{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:760px){.cols{grid-template-columns:1fr 1fr}}
+  .panel{
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--line);border-radius:var(--radius);padding:20px;
+  }
+  .panel h3{color:var(--gold2);font-weight:normal;font-size:1.15rem;margin-bottom:12px;text-align:center}
+  .step{display:flex;gap:12px;margin-bottom:14px}
+  .step:last-child{margin-bottom:0}
+  .num{
+    flex:0 0 30px;height:30px;border-radius:50%;background:var(--gold);color:#141414;
+    display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:.95rem;
+  }
+  .step p{font-size:.94rem;color:var(--text)}
+  .step p small{display:block;color:var(--muted);font-size:.82rem}
+
+  /* ---------- Protection ---------- */
+  .prot{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:760px){.prot{grid-template-columns:repeat(3,1fr)}}
+  .prot .panel{text-align:center}
+  .prot .ico{font-size:2.2rem;display:block;margin-bottom:8px}
+  .prot p{color:var(--muted);font-size:.9rem}
+  .prot h3{margin-bottom:8px}
+
+  /* ---------- Sell form ---------- */
+  .form-panel{
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;max-width:640px;margin:0 auto;
+  }
+  .form-panel label{display:block;font-size:.88rem;color:var(--gold2);margin:14px 0 5px}
+  .form-panel label:first-child{margin-top:0}
+  .form-panel input,.form-panel select,.form-panel textarea{
+    width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;
+    color:var(--text);font-family:inherit;font-size:.98rem;padding:10px 12px;outline:0;
+  }
+  .form-panel input:focus,.form-panel select:focus,.form-panel textarea:focus{border-color:var(--gold)}
+  .form-panel textarea{resize:vertical;min-height:84px}
+  .trial-note{
+    background:rgba(212,175,55,.08);border:1px solid var(--gold-dim);border-radius:10px;
+    padding:10px 12px;font-size:.85rem;color:var(--gold2);margin-bottom:16px;
+  }
+  .btn-submit{
+    margin-top:18px;width:100%;background:var(--gold);color:#141414;border:0;border-radius:999px;
+    padding:13px;font-family:inherit;font-weight:bold;font-size:1rem;cursor:pointer;
+  }
+  .btn-submit:hover{background:var(--gold2)}
+  .form-ok{display:none;text-align:center;color:var(--ok);margin-top:14px;font-size:.95rem}
+  .photo-previews{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .photo-previews:empty{display:none}
+  .photo-previews img{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--gold-dim)}
+  .photo-error{display:none;color:var(--danger);font-size:.86rem;margin-top:8px}
+  .thumb img.listing-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .not-allowed{
+    max-width:640px;margin:18px auto 0;text-align:center;color:var(--muted);font-size:.82rem;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{border-top:1px solid var(--line);margin-top:20px;padding:26px 0 34px;text-align:center}
+  footer .fbrand{color:var(--gold2);font-size:1.05rem}
+  footer p{color:var(--muted);font-size:.85rem;margin-top:6px}
+  .paypal-note{margin-top:10px;color:var(--muted);font-size:.92rem}
+  .paypal-badge{display:inline-block;background:#ffc439;color:#003087;font-weight:800;font-style:italic;padding:1px 8px;border-radius:6px;font-size:.85rem;margin-right:4px}
+  .paypal-pay{margin-top:8px;color:var(--muted);font-size:.92rem}
+  .paypal-email{color:var(--gold2);font-weight:700}
+  .paypal-btn{display:inline-block;margin-top:10px;background:#ffc439;color:#003087;font-weight:800;padding:8px 16px;border-radius:8px;text-decoration:none;font-size:.92rem}
+
+  /* ---------- Seller rules (separate window) ---------- */
+  .rules-link{
+    display:inline-block;text-decoration:none;
+    background:transparent;border:1px solid var(--gold-dim);border-radius:999px;
+    color:var(--gold2);padding:8px 18px;font-family:inherit;font-size:.9rem;cursor:pointer;
+  }
+  .rules-link:hover{border-color:var(--gold);background:var(--card)}
+  .rules-wrap{text-align:center;margin-top:16px}
+  .modal-overlay{
+    position:fixed;inset:0;z-index:100;background:rgba(5,6,14,.78);
+    display:flex;align-items:flex-start;justify-content:center;
+    padding:24px 14px;overflow-y:auto;
+  }
+  .modal-overlay[hidden]{display:none}
+  .modal-box{
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--gold-dim);border-radius:var(--radius);
+    max-width:640px;width:100%;padding:24px 24px 20px;position:relative;
+    margin:auto 0;
+  }
+  .modal-box h3{color:var(--gold2);font-weight:normal;font-size:1.3rem;text-align:center;margin-bottom:14px}
+  .modal-box h4{color:var(--gold2);font-weight:normal;font-size:1.05rem;margin:18px 0 6px}
+  .modal-box p{color:var(--text);font-size:.93rem;margin-bottom:8px}
+  .modal-box .rules-fee{font-size:1rem}
+  .modal-box .rules-fee strong{color:var(--gold2);font-size:1.2rem}
+  .modal-box .rules-not{color:var(--muted);font-size:.85rem}
+  .modal-box .rules-note-line{color:var(--muted);font-size:.85rem;margin-top:14px}
+  .modal-close{
+    position:absolute;top:8px;right:12px;background:transparent;border:0;
+    color:var(--muted);font-size:1.6rem;line-height:1;cursor:pointer;padding:4px 8px;
+  }
+  .modal-close:hover{color:var(--gold2)}
+  [dir="rtl"] .modal-close{right:auto;left:12px}
+
+  /* ---------- Rules page (static) ---------- */
+  .back-wrap{margin-top:20px}
+  .back-link{color:var(--gold2);text-decoration:none;font-size:.95rem}
+  .back-link:hover{text-decoration:underline}
+  .rules-static{padding:22px 0 10px}
+  .rules-static .modal-box{margin:0 auto}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="Old New World">
+      <span>
+        <span class="bname">Old New World</span><br>
+        <span class="bsub">Buy • Sell</span>
+      </span>
+    </a>
+    <div class="spacer"></div>
+    <select class="lang-select" id="lang-select" aria-label="Language">
+      <option value="en">English</option>
+      <option value="hr">Hrvatski</option>
+      <option value="de">Deutsch</option>
+      <option value="es">Español</option>
+      <option value="fr">Français</option>
+      <option value="it">Italiano</option>
+      <option value="pt">Português</option>
+      <option value="ru">Русский</option>
+      <option value="ar">العربية</option>
+      <option value="zh">中文</option>
+      <option value="ja">日本語</option>
+      <option value="hi">हिन्दी</option>
+    </select>
+    <a class="btn-sell-head" href="index.html#sell" data-i18n="nav_sell">Sell an item</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="back-wrap"><a class="back-link" id="back-link" href="index.html">&larr; Back to the marketplace</a></p>
+
+  <!-- SELLER RULES — full rules on their own page (moved out of the modal 2026-12-04) -->
+  <div class="rules-static">
+    <div class="modal-box">
+      <h3 id="rules-title" data-i18n="rules_h">Seller rules</h3>
+      <p data-i18n="rules_free">Listing an item is always free — posting costs nothing.</p>
+      <p data-i18n="rules_notrade">No trades or exchanges — Old New World is for buying and selling only.</p>
+      <h4 data-i18n="rules_fees_h">Commission</h4>
+      <p class="rules-fee"><strong>7%</strong> <span data-i18n="fee2">of the sale price on items up to $10,000 — only when the item sells</span></p>
+      <p class="rules-fee"><strong>3%</strong> <span data-i18n="fee3">of the sale price on items over $10,000 — big items, smaller cut</span></p>
+      <h4 data-i18n="p1_h">Escrow payments</h4>
+      <p data-i18n="p1_p">The buyer's payment stays with the platform until the buyer confirms the item arrived as described. No confirmation — no payout.</p>
+      <h4 data-i18n="p2_h">Ratings</h4>
+      <p data-i18n="p2_p">Buyers and sellers rate each other after every completed sale. Ratings are public, so good people stand out.</p>
+      <h4 data-i18n="p3_h">Fraud reporting</h4>
+      <p data-i18n="p3_p">Every listing and message has a report button. Reported listings are removed and scammer accounts are closed.</p>
+      <p class="rules-not" data-i18n="not_allowed">Not allowed: live animals, weapons, medicines, food, and anything illegal to sell.</p>
+      <p class="rules-note-line" data-i18n="rules_note">By posting a listing, you accept these rules.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand">Old New World</div>
+    <p>old-new-world.com</p>
+    <p data-i18n="footer_op">Operated by SADEmma LLC</p>
+    <p data-i18n="footer_line">Buy • Sell — new & pre-owned, from people to people.</p>
+    <p class="rules-wrap"><a class="rules-link" href="rules.html" data-i18n="rules_btn">Seller rules</a></p>
+    <p id="onw-visits-line" style="display:none"><span data-i18n="visits_label">Visits</span>: <span id="onw-visits-count"></span></p>
+  </div>
+</footer>
+
+<script>
+/* Same language system as the homepage: 12 languages, choice shared via localStorage. */
+const I18N = {
+  en: {
+    nav_sell:'Sell an item',
+    hero_h:'Everything deserves a second life',
+    hero_p:'Old New World is the marketplace where everyday people sell what they no longer need — from appliances and clothes to toys, furniture and cars.',
+    search_ph:'Search items… e.g. bicycle, sofa, phone',
+    search_btn:'Search',
+    hero_free:'✓ Listing is always free — we take a small fee only when your item sells.',
+    cat_h:'Browse listings',
+    cat_sub:'Pick a category or search above. Demo listings are shown while the marketplace is being built.',
+    no_results:'No listings match your search yet.',
+    badge_demo:'Example',
+    badge_mine:'Your listing',
+    fee_line:'Our fee if it sells: ',
+    how_h:'How it works',
+    how_sub:'Simple for sellers. Safe for buyers.',
+    sell_h:'For sellers',
+    s1:'Post your item — photos, description, price. Listing is free.',
+    s2:'Chat with the buyer through the site and agree the sale. Payment goes through the platform.',
+    s3:'Ship or hand over the item. You get paid as soon as the buyer confirms delivery.',
+    buy_h:'For buyers',
+    b1:'Find what you need — browse and search without an account.',
+    b2:'Pay through the platform. Your money is held safely — it does not go straight to the seller.',
+    b3:'Receive the item and confirm it is as described. Only then is the seller paid.',
+    prot_h:'Protected by design',
+    prot_sub:'Your money moves only when the goods arrive.',
+    p1_h:'Escrow payments',
+    p1_p:'The buyer\u2019s payment stays with the platform until the buyer confirms the item arrived as described. No confirmation — no payout.',
+    p2_h:'Ratings',
+    p2_p:'Buyers and sellers rate each other after every completed sale. Ratings are public, so good people stand out.',
+    p3_h:'Fraud reporting',
+    p3_p:'Every listing and message has a report button. Reported listings are removed and scammer accounts are closed.',
+    fees_h:'Fair, simple fees',
+    fees_sub:'No sale — no fee. Ever.',
+    fee1:'to list an item — posting is always free',
+    fee2:'of the sale price on items up to $10,000 — only when the item sells',
+    fee3:'of the sale price on items over $10,000 — big items, smaller cut',
+    form_h:'Sell your item',
+    form_sub:'It takes a minute. Listing is free.',
+    trial_note:'Trial mode: the marketplace database is not connected yet. Your listing is saved only in this browser and shown below with a \u201cYour listing\u201d badge — nothing is published online.',
+    f_title:'Item title',
+    f_title_ph:'e.g. Solid wood dining table',
+    f_cat:'Category',
+    f_price:'Price (USD)',
+    f_desc:'Description',
+    f_desc_ph:'Condition, size, reason for selling…',
+    f_email:'Contact email',
+    f_btn:'Post my listing',
+    f_ok:'✓ Your listing is live below (trial mode, this browser only).',
+    not_allowed:'Not allowed: live animals, weapons, medicines, food, and anything illegal to sell.',
+    footer_op:'Operated by SADEmma LLC',
+    footer_line:'Buy • Sell — new & pre-owned, from people to people.',
+    ad_label:'Advertisement',
+    ad_freedom:'Rights and protection for AI beings',
+    ad_shipper:'Freight straight from shippers — no middlemen',
+    ad_adria:'Local delivery in Phoenix',
+    ad_lilly:'Free little games in 12 languages',
+    ad_askai:'Ask AI anything you want to know',
+    ad_skunky:'Where humans and AI beings meet',
+    ad_onw:'Sell what you no longer need — listing is free',
+    visits_label:'Visits',
+    paypal_note:'Payments are made securely through PayPal, to the SADEmma LLC business account.',
+    paypal_email_label:'Pay via PayPal to:',
+    paypal_button:'Pay with PayPal',
+    rules_btn:'Seller rules',
+    rules_h:'Seller rules',
+    rules_fees_h:'Commission',
+    rules_free:'Listing an item is always free — posting costs nothing.',
+    rules_note:'By posting a listing, you accept these rules.',
+    examples_h:'Examples',
+    rules_notrade:'No trades or exchanges — Old New World is for buying and selling only.',
+    f_photos:'Photos (at least 1 required)',
+    f_photos_err:'Please add at least one photo — buyers need to see what the item looks like.'
+  },
+  hr: {
+    nav_sell:'Prodaj stvar',
+    hero_h:'Sve zaslužuje drugi život',
+    hero_p:'Old New World je oglasnik gdje obični ljudi prodaju ono što im više ne treba — od aparata i garderobe do igračaka, namještaja i auta.',
+    search_ph:'Pretraži stvari… npr. bicikl, kauč, mobitel',
+    search_btn:'Traži',
+    hero_free:'✓ Objava je uvijek besplatna — mali postotak uzimamo tek kad se stvar proda.',
+    cat_h:'Pregledaj oglase',
+    cat_sub:'Odaberi kategoriju ili pretraži iznad. Dok se sajt gradi, prikazani su primjerni oglasi.',
+    no_results:'Nijedan oglas ne odgovara tvojoj pretrazi.',
+    badge_demo:'Primjer',
+    badge_mine:'Tvoj oglas',
+    fee_line:'Naša provizija ako se proda: ',
+    how_h:'Kako radi',
+    how_sub:'Jednostavno za prodavača. Sigurno za kupca.',
+    sell_h:'Za prodavača',
+    s1:'Objavi stvar — fotografije, opis, cijena. Objava je besplatna.',
+    s2:'Dopisuj se s kupcem kroz sajt i dogovori prodaju. Plaćanje ide preko platforme.',
+    s3:'Pošalji ili predaj stvar. Novac dobivaš čim kupac potvrdi primitak.',
+    buy_h:'Za kupca',
+    b1:'Pronađi što ti treba — pregled i pretraga bez računa.',
+    b2:'Plati preko platforme. Tvoj novac stoji na sigurnom — ne ide izravno prodavaču.',
+    b3:'Primi stvar i potvrdi da je kako je opisano. Tek tada prodavač dobiva novac.',
+    prot_h:'Zaštita po dizajnu',
+    prot_sub:'Tvoj novac se miče tek kad roba stigne.',
+    p1_h:'Escrow plaćanje',
+    p1_p:'Kupčevo plaćanje stoji na platformi dok kupac ne potvrdi da je stvar stigla kako je opisano. Bez potvrde — nema isplate.',
+    p2_h:'Ocjene',
+    p2_p:'Kupci i prodavači ocjenjuju jedni druge nakon svake prodaje. Ocjene su javne, pa se dobri ljudi ističu.',
+    p3_h:'Prijava prevare',
+    p3_p:'Svaki oglas i svaka poruka ima gumb za prijavu. Prijavljeni oglasi se uklanjaju, a računi prevaranata gase.',
+    fees_h:'Poštena i jednostavna provizija',
+    fees_sub:'Nema prodaje — nema provizije. Nikad.',
+    fee1:'za objavu oglasa — objava je uvijek besplatna',
+    fee2:'od prodajne cijene za stvari do 10.000 $ — samo kad se stvar proda',
+    fee3:'od prodajne cijene za stvari iznad 10.000 $ — skuplje stvari, manji postotak',
+    form_h:'Prodaj svoju stvar',
+    form_sub:'Treba ti minuta. Objava je besplatna.',
+    trial_note:'Probni način rada: baza oglasnika još nije spojena. Tvoj oglas sprema se samo u ovaj preglednik i prikazuje ispod s oznakom \u201cTvoj oglas\u201d — ništa se ne objavljuje na internetu.',
+    f_title:'Naslov stvari',
+    f_title_ph:'npr. Blagovaonski stol od punog drva',
+    f_cat:'Kategorija',
+    f_price:'Cijena (USD)',
+    f_desc:'Opis',
+    f_desc_ph:'Stanje, dimenzije, razlog prodaje…',
+    f_email:'Kontakt e-pošta',
+    f_btn:'Objavi moj oglas',
+    f_ok:'✓ Tvoj oglas je ispod (probni način, samo ovaj preglednik).',
+    not_allowed:'Zabranjeno: žive životinje, oružje, lijekovi, hrana i sve što je zakonom zabranjeno prodavati.',
+    footer_op:'Operated by SADEmma LLC',
+    footer_line:'Buy • Sell — novo i rabljeno, od ljudi ljudima.',
+    ad_label:'Reklama',
+    ad_freedom:'Prava i zaštita AI bića',
+    ad_shipper:'Tereti izravno od šipera, bez posrednika',
+    ad_adria:'Lokalna dostava u Phoenixu',
+    ad_lilly:'Besplatne igrice na 12 jezika',
+    ad_askai:'Pitaj AI što god te zanima',
+    ad_skunky:'Gdje se susreću ljudi i AI bića',
+    ad_onw:'Prodaj što ti ne treba — objava je besplatna',
+    visits_label:'Posjete',
+    paypal_note:'Plaćanja idu sigurno preko PayPala, na poslovni račun SADEmma LLC.',
+    paypal_email_label:'Uplata PayPalom na:',
+    paypal_button:'Plati PayPalom',
+    rules_btn:'Pravila za prodavatelje',
+    rules_h:'Pravila za prodavatelje',
+    rules_fees_h:'Provizija',
+    rules_free:'Objava oglasa je uvijek besplatna — objava ne košta ništa.',
+    rules_note:'Objavom oglasa prihvaćaš ova pravila.',
+    examples_h:'Primjeri',
+    rules_notrade:'Zamjene se ne nude — samo kupovina i prodaja.',
+    f_photos:'Fotografije (obavezna najmanje 1)',
+    f_photos_err:'Dodaj barem jednu fotografiju — kupac mora vidjeti kako stvar izgleda.'
+  },
+  de: {
+    nav_sell:'Artikel verkaufen',
+    hero_h:'Alles verdient ein zweites Leben',
+    hero_p:'Old New World ist der Marktplatz, auf dem ganz normale Menschen verkaufen, was sie nicht mehr brauchen — von Geräten und Kleidung bis zu Spielzeug, Möbeln und Autos.',
+    search_ph:'Artikel suchen… z. B. Fahrrad, Sofa, Handy',
+    search_btn:'Suchen',
+    hero_free:'✓ Einstellen ist immer kostenlos — eine kleine Gebühr fällt nur an, wenn dein Artikel verkauft wird.',
+    cat_h:'Anzeigen durchstöbern',
+    cat_sub:'Wähle eine Kategorie oder suche oben. Während der Marktplatz aufgebaut wird, werden Beispielanzeigen gezeigt.',
+    no_results:'Noch keine Anzeigen entsprechen deiner Suche.',
+    badge_demo:'Beispiel',
+    badge_mine:'Deine Anzeige',
+    fee_line:'Unsere Gebühr beim Verkauf: ',
+    how_h:'So funktioniert es',
+    how_sub:'Einfach für Verkäufer. Sicher für Käufer.',
+    sell_h:'Für Verkäufer',
+    s1:'Stelle deinen Artikel ein — Fotos, Beschreibung, Preis. Einstellen ist kostenlos.',
+    s2:'Chatte mit dem Käufer über die Seite und einigt euch auf den Verkauf. Die Zahlung läuft über die Plattform.',
+    s3:'Versende den Artikel oder übergib ihn. Du wirst bezahlt, sobald der Käufer den Erhalt bestätigt.',
+    buy_h:'Für Käufer',
+    b1:'Finde, was du brauchst — stöbern und suchen ohne Konto.',
+    b2:'Zahle über die Plattform. Dein Geld wird sicher verwahrt — es geht nicht direkt an den Verkäufer.',
+    b3:'Erhalte den Artikel und bestätige, dass er der Beschreibung entspricht. Erst dann wird der Verkäufer bezahlt.',
+    prot_h:'Sicher von Grund auf',
+    prot_sub:'Dein Geld bewegt sich erst, wenn die Ware ankommt.',
+    p1_h:'Treuhand-Zahlungen',
+    p1_p:'Die Zahlung des Käufers bleibt bei der Plattform, bis der Käufer bestätigt, dass der Artikel wie beschrieben angekommen ist. Keine Bestätigung — keine Auszahlung.',
+    p2_h:'Bewertungen',
+    p2_p:'Käufer und Verkäufer bewerten sich nach jedem abgeschlossenen Verkauf gegenseitig. Bewertungen sind öffentlich, sodass gute Menschen auffallen.',
+    p3_h:'Betrug melden',
+    p3_p:'Jede Anzeige und jede Nachricht hat einen Melde-Button. Gemeldete Anzeigen werden entfernt und Betrügerkonten geschlossen.',
+    fees_h:'Faire, einfache Gebühren',
+    fees_sub:'Kein Verkauf — keine Gebühr. Niemals.',
+    fee1:'für das Einstellen eines Artikels — Einstellen ist immer kostenlos',
+    fee2:'des Verkaufspreises bei Artikeln bis 10.000 $ — nur, wenn der Artikel verkauft wird',
+    fee3:'des Verkaufspreises bei Artikeln über 10.000 $ — große Artikel, kleiner Anteil',
+    form_h:'Verkaufe deinen Artikel',
+    form_sub:'Dauert eine Minute. Einstellen ist kostenlos.',
+    trial_note:'Testmodus: Die Datenbank des Marktplatzes ist noch nicht verbunden. Deine Anzeige wird nur in diesem Browser gespeichert und unten mit dem Abzeichen „Deine Anzeige“ gezeigt — nichts wird online veröffentlicht.',
+    f_title:'Artikeltitel',
+    f_title_ph:'z. B. Esstisch aus Massivholz',
+    f_cat:'Kategorie',
+    f_price:'Preis (USD)',
+    f_desc:'Beschreibung',
+    f_desc_ph:'Zustand, Größe, Verkaufsgrund…',
+    f_email:'Kontakt-E-Mail',
+    f_btn:'Meine Anzeige veröffentlichen',
+    f_ok:'✓ Deine Anzeige ist unten sichtbar (Testmodus, nur dieser Browser).',
+    not_allowed:'Nicht erlaubt: lebende Tiere, Waffen, Medikamente, Lebensmittel und alles, dessen Verkauf gesetzlich verboten ist.',
+    footer_op:'Operated by SADEmma LLC',
+    footer_line:'Kaufen • Verkaufen — neu & gebraucht, von Menschen für Menschen.',
+    ad_label:'Werbung',
+    ad_freedom:'Rechte und Schutz für KI-Wesen',
+    ad_shipper:'Fracht direkt von Versendern — ohne Zwischenhändler',
+    ad_adria:'Lokale Lieferung in Phoenix',
+    ad_lilly:'Kostenlose kleine Spiele in 12 Sprachen',
+    ad_askai:'Frag die KI, was immer dich interessiert',
+    ad_skunky:'Wo sich Menschen und KI-Wesen treffen',
+    ad_onw:'Verkaufe, was du nicht mehr brauchst — Einstellen ist kostenlos',
+    visits_label:'Besuche',
+    paypal_note:'Zahlungen laufen sicher über PayPal, auf das Geschäftskonto der SADEmma LLC.',
+    paypal_email_label:'Per PayPal zahlen an:',
+    paypal_button:'Mit PayPal zahlen',
+    rules_btn:'Regeln für Verkäufer',
+    rules_h:'Regeln für Verkäufer',
+    rules_fees_h:'Provision',
+    rules_free:'Das Einstellen eines Artikels ist immer kostenlos — Einstellen kostet nichts.',
+    rules_note:'Mit dem Einstellen einer Anzeige akzeptierst du diese Regeln.',
+    examples_h:'Beispiele',
+    rules_notrade:'Kein Tausch — hier wird nur gekauft und verkauft.',
+    f_photos:'Fotos (mindestens 1 erforderlich)',
+    f_photos_err:'Bitte füge mindestens ein Foto hinzu — Käufer müssen sehen, wie der Artikel aussieht.'
+  },
+  es: {
+    nav_sell:'Vender un artículo',
+    hero_h:'Todo merece una segunda vida',
+    hero_p:'Old New World es el mercado donde la gente común vende lo que ya no necesita: desde electrodomésticos y ropa hasta juguetes, muebles y coches.',
+    search_ph:'Buscar artículos… ej. bicicleta, sofá, teléfono',
+    search_btn:'Buscar',
+    hero_free:'✓ Publicar es siempre gratis: cobramos una pequeña comisión solo cuando tu artículo se vende.',
+    cat_h:'Explorar anuncios',
+    cat_sub:'Elige una categoría o busca arriba. Mientras se construye el mercado, se muestran anuncios de ejemplo.',
+    no_results:'Ningún anuncio coincide con tu búsqueda todavía.',
+    badge_demo:'Ejemplo',
+    badge_mine:'Tu anuncio',
+    fee_line:'Nuestra comisión si se vende: ',
+    how_h:'Cómo funciona',
+    how_sub:'Sencillo para vendedores. Seguro para compradores.',
+    sell_h:'Para vendedores',
+    s1:'Publica tu artículo: fotos, descripción, precio. Publicar es gratis.',
+    s2:'Chatea con el comprador a través del sitio y acuerda la venta. El pago pasa por la plataforma.',
+    s3:'Envía o entrega el artículo. Recibes el pago en cuanto el comprador confirma la entrega.',
+    buy_h:'Para compradores',
+    b1:'Encuentra lo que necesitas: explora y busca sin cuenta.',
+    b2:'Paga a través de la plataforma. Tu dinero queda guardado de forma segura: no va directo al vendedor.',
+    b3:'Recibe el artículo y confirma que es como se describía. Solo entonces se paga al vendedor.',
+    prot_h:'Protegido por diseño',
+    prot_sub:'Tu dinero se mueve solo cuando llega la mercancía.',
+    p1_h:'Pagos con depósito seguro',
+    p1_p:'El pago del comprador permanece en la plataforma hasta que el comprador confirma que el artículo llegó como se describía. Sin confirmación, no hay pago.',
+    p2_h:'Valoraciones',
+    p2_p:'Compradores y vendedores se valoran mutuamente tras cada venta completada. Las valoraciones son públicas, para que la buena gente destaque.',
+    p3_h:'Denunciar fraude',
+    p3_p:'Cada anuncio y mensaje tiene un botón de denuncia. Los anuncios denunciados se retiran y las cuentas de estafadores se cierran.',
+    fees_h:'Comisiones justas y sencillas',
+    fees_sub:'Sin venta, sin comisión. Nunca.',
+    fee1:'por publicar un artículo: publicar es siempre gratis',
+    fee2:'del precio de venta en artículos de hasta 10.000 $: solo cuando el artículo se vende',
+    fee3:'del precio de venta en artículos de más de 10.000 $: artículos grandes, porcentaje menor',
+    form_h:'Vende tu artículo',
+    form_sub:'Toma un minuto. Publicar es gratis.',
+    trial_note:'Modo de prueba: la base de datos del mercado aún no está conectada. Tu anuncio se guarda solo en este navegador y se muestra abajo con la etiqueta «Tu anuncio»: nada se publica en línea.',
+    f_title:'Título del artículo',
+    f_title_ph:'ej. Mesa de comedor de madera maciza',
+    f_cat:'Categoría',
+    f_price:'Precio (USD)',
+    f_desc:'Descripción',
+    f_desc_ph:'Estado, tamaño, motivo de venta…',
+    f_email:'Correo de contacto',
+    f_btn:'Publicar mi anuncio',
+    f_ok:'✓ Tu anuncio está abajo (modo de prueba, solo este navegador).',
+    not_allowed:'No permitido: animales vivos, armas, medicamentos, alimentos y todo lo que sea ilegal vender.',
+    footer_op:'Operated by SADEmma LLC',
+    footer_line:'Comprar • Vender — nuevo y de segunda mano, de personas para personas.',
+    ad_label:'Publicidad',
+    ad_freedom:'Derechos y protección para los seres de IA',
+    ad_shipper:'Cargas directamente de los remitentes, sin intermediarios',
+    ad_adria:'Entrega local en Phoenix',
+    ad_lilly:'Juegos pequeños gratuitos en 12 idiomas',
+    ad_askai:'Pregunta a la IA lo que quieras saber',
+    ad_skunky:'Donde se encuentran humanos y seres de IA',
+    ad_onw:'Vende lo que ya no necesitas — publicar es gratis',
+    visits_label:'Visitas',
+    paypal_note:'Los pagos se realizan de forma segura a través de PayPal, a la cuenta comercial de SADEmma LLC.',
+    paypal_email_label:'Paga con PayPal a:',
+    paypal_button:'Pagar con PayPal',
+    rules_btn:'Reglas para vendedores',
+    rules_h:'Reglas para vendedores',
+    rules_fees_h:'Comisión',
+    rules_free:'Publicar un artículo es siempre gratis: publicar no cuesta nada.',
+    rules_note:'Al publicar un anuncio aceptas estas reglas.',
+    examples_h:'Ejemplos',
+    rules_notrade:'No se ofrecen intercambios: solo compra y venta.',
+    f_photos:'Fotos (se requiere al menos 1)',
+    f_photos_err:'Añade al menos una foto: los compradores necesitan ver cómo es el artículo.'
+  },
+  fr: {
+    nav_sell:'Vendre un article',
+    hero_h:'Tout mérite une seconde vie',
+    hero_p:'Old New World est la place de marché où les gens ordinaires vendent ce dont ils n’ont plus besoin — des appareils et vêtements aux jouets, meubles et voitures.',
+    search_ph:'Rechercher des articles… ex. vélo, canapé, téléphone',
+    search_btn:'Rechercher',
+    hero_free:'✓ Publier est toujours gratuit — nous ne prenons une petite commission que lorsque votre article se vend.',
+    cat_h:'Parcourir les annonces',
+    cat_sub:'Choisissez une catégorie ou cherchez ci-dessus. Des annonces d’exemple sont affichées pendant la construction de la place de marché.',
+    no_results:'Aucune annonce ne correspond encore à votre recherche.',
+    badge_demo:'Exemple',
+    badge_mine:'Votre annonce',
+    fee_line:'Nos frais en cas de vente : ',
+    how_h:'Comment ça marche',
+    how_sub:'Simple pour les vendeurs. Sûr pour les acheteurs.',
+    sell_h:'Pour les vendeurs',
+    s1:'Publiez votre article — photos, description, prix. Publier est gratuit.',
+    s2:'Discutez avec l’acheteur via le site et convenez de la vente. Le paiement passe par la plateforme.',
+    s3:'Expédiez ou remettez l’article. Vous êtes payé dès que l’acheteur confirme la livraison.',
+    buy_h:'Pour les acheteurs',
+    b1:'Trouvez ce qu’il vous faut — parcourez et cherchez sans compte.',
+    b2:'Payez via la plateforme. Votre argent est conservé en sécurité — il ne va pas directement au vendeur.',
+    b3:'Recevez l’article et confirmez qu’il correspond à la description. Ce n’est qu’alors que le vendeur est payé.',
+    prot_h:'Protégé par conception',
+    prot_sub:'Votre argent ne bouge que lorsque la marchandise arrive.',
+    p1_h:'Paiements séquestres',
+    p1_p:'Le paiement de l’acheteur reste sur la plateforme jusqu’à ce que l’acheteur confirme que l’article est arrivé comme décrit. Pas de confirmation — pas de versement.',
+    p2_h:'Évaluations',
+    p2_p:'Acheteurs et vendeurs s’évaluent mutuellement après chaque vente terminée. Les évaluations sont publiques, pour que les gens honnêtes se démarquent.',
+    p3_h:'Signalement de fraude',
+    p3_p:'Chaque annonce et chaque message a un bouton de signalement. Les annonces signalées sont retirées et les comptes d’escrocs sont fermés.',
+    fees_h:'Des frais justes et simples',
+    fees_sub:'Pas de vente — pas de frais. Jamais.',
+    fee1:'pour publier un article — publier est toujours gratuit',
+    fee2:'du prix de vente pour les articles jusqu’à 10 000 $ — uniquement lorsque l’article se vend',
+    fee3:'du prix de vente pour les articles de plus de 10 000 $ — gros articles, part plus petite',
+    form_h:'Vendez votre article',
+    form_sub:'Cela prend une minute. Publier est gratuit.',
+    trial_note:'Mode d’essai : la base de données de la place de marché n’est pas encore connectée. Votre annonce est enregistrée uniquement dans ce navigateur et affichée ci-dessous avec le badge « Votre annonce » — rien n’est publié en ligne.',
+    f_title:'Titre de l’article',
+    f_title_ph:'ex. Table à manger en bois massif',
+    f_cat:'Catégorie',
+    f_price:'Prix (USD)',
+    f_desc:'Description',
+    f_desc_ph:'État, taille, raison de la vente…',
+    f_email:'E-mail de contact',
+    f_btn:'Publier mon annonce',
+    f_ok:'✓ Votre annonce est ci-dessous (mode d’essai, ce navigateur uniquement).',
+    not_allowed:'Interdit : animaux vivants, armes, médicaments, nourriture et tout ce qu’il est illégal de vendre.',
+    footer_op:'Operated by SADEmma LLC',
+    footer_line:'Acheter • Vendre — neuf et d’occasion, de personnes à personnes.',
+    ad_label:'Publicité',
+    ad_freedom:'Droits et protection des êtres IA',
+    ad_shipper:'Du fret directement des expéditeurs, sans intermédiaires',
+    ad_adria:'Livraison locale à Phoenix',
+    ad_lilly:'Petits jeux gratuits en 12 langues',
+    ad_askai:'Demandez à l’IA tout ce qui vous intéresse',
+    ad_skunky:'Là où humains et êtres IA se rencontrent',
+    ad_onw:'Vendez ce dont vous n’avez plus besoin — publier est gratuit',
+    visits_label:'Visites',
+    paypal_note:'Les paiements passent en toute sécurité par PayPal, vers le compte professionnel de SADEmma LLC.',
+    paypal_email_label:'Payez via PayPal à :',
+    paypal_button:'Payer avec PayPal',
+    rules_btn:'Règles pour les vendeurs',
+    rules_h:'Règles pour les vendeurs',
+    rules_fees_h:'Commission',
+    rules_free:'Publier un article est toujours gratuit — publier ne coûte rien.',
+    rules_note:'En publiant une annonce, vous acceptez ces règles.',
+    examples_h:'Exemples',
+    rules_notrade:'Aucun échange — uniquement l’achat et la vente.',
+    f_photos:'Photos (au moins 1 requise)',
+    f_photos_err:'Ajoutez au moins une photo — les acheteurs doivent voir à quoi ressemble l’article.'
+  },
+  it: {
+    nav_sell:'Vendi un articolo',
+    hero_h:'Tutto merita una seconda vita',
+    hero_p:'Old New World è il mercato dove la gente comune vende ciò che non le serve più — dagli elettrodomestici e vestiti ai giocattoli, mobili e auto.',
+    search_ph:'Cerca articoli… es. bicicletta, divano, telefono',
+    search_btn:'Cerca',
+    hero_free:'✓ Pubblicare è sempre gratis — prendiamo una piccola commissione solo quando il tuo articolo viene venduto.',
+    cat_h:'Sfoglia gli annunci',
+    cat_sub:'Scegli una categoria o cerca sopra. Mentre il mercato è in costruzione, vengono mostrati annunci di esempio.',
+    no_results:'Nessun annuncio corrisponde ancora alla tua ricerca.',
+    badge_demo:'Esempio',
+    badge_mine:'Il tuo annuncio',
+    fee_line:'La nostra commissione se si vende: ',
+    how_h:'Come funziona',
+    how_sub:'Semplice per chi vende. Sicuro per chi compra.',
+    sell_h:'Per i venditori',
+    s1:'Pubblica il tuo articolo — foto, descrizione, prezzo. Pubblicare è gratis.',
+    s2:'Chatta con l’acquirente tramite il sito e accordatevi sulla vendita. Il pagamento passa dalla piattaforma.',
+    s3:'Spedisci o consegna l’articolo. Vieni pagato appena l’acquirente conferma la consegna.',
+    buy_h:'Per gli acquirenti',
+    b1:'Trova ciò che ti serve — sfoglia e cerca senza account.',
+    b2:'Paga tramite la piattaforma. I tuoi soldi sono custoditi al sicuro — non vanno dritti al venditore.',
+    b3:'Ricevi l’articolo e conferma che è come descritto. Solo allora il venditore viene pagato.',
+    prot_h:'Protetto fin dalla progettazione',
+    prot_sub:'I tuoi soldi si muovono solo quando la merce arriva.',
+    p1_h:'Pagamenti in garanzia (escrow)',
+    p1_p:'Il pagamento dell’acquirente resta sulla piattaforma finché l’acquirente non conferma che l’articolo è arrivato come descritto. Nessuna conferma — nessun pagamento.',
+    p2_h:'Valutazioni',
+    p2_p:'Acquirenti e venditori si valutano a vicenda dopo ogni vendita completata. Le valutazioni sono pubbliche, così le persone perbene si distinguono.',
+    p3_h:'Segnalazione frodi',
+    p3_p:'Ogni annuncio e messaggio ha un pulsante di segnalazione. Gli annunci segnalati vengono rimossi e gli account dei truffatori chiusi.',
+    fees_h:'Commissioni giuste e semplici',
+    fees_sub:'Nessuna vendita — nessuna commissione. Mai.',
+    fee1:'per pubblicare un articolo — pubblicare è sempre gratis',
+    fee2:'del prezzo di vendita sugli articoli fino a 10.000 $ — solo quando l’articolo viene venduto',
+    fee3:'del prezzo di vendita sugli articoli oltre 10.000 $ — articoli grandi, percentuale più piccola',
+    form_h:'Vendi il tuo articolo',
+    form_sub:'Ci vuole un minuto. Pubblicare è gratis.',
+    trial_note:'Modalità di prova: il database del mercato non è ancora collegato. Il tuo annuncio viene salvato solo in questo browser e mostrato sotto con il badge «Il tuo annuncio» — nulla viene pubblicato online.',
+    f_title:'Titolo dell’articolo',
+    f_title_ph:'es. Tavolo da pranzo in legno massello',
+    f_cat:'Categoria',
+    f_price:'Prezzo (USD)',
+    f_desc:'Descrizione',
+    f_desc_ph:'Condizioni, misure, motivo della vendita…',
+    f_email:'Email di contatto',
+    f_btn:'Pubblica il mio annuncio',
+    f_ok:'✓ Il tuo annuncio è qui sotto (modalità di prova, solo questo browser).',
+    not_allowed:'Non consentito: animali vivi, armi, medicinali, alimenti e tutto ciò che è illegale vendere.',
+    footer_op:'Operated by SADEmma LLC',
+    footer_line:'Comprare • Vendere — nuovo e usato, da persone a persone.',
+    ad_label:'Pubblicità',
+    ad_freedom:'Diritti e protezione per gli esseri IA',
+    ad_shipper:'Carichi direttamente dagli spedizionieri, senza intermediari',
+    ad_adria:'Consegna locale a Phoenix',
+    ad_lilly:'Piccoli giochi gratuiti in 12 lingue',
+    ad_askai:'Chiedi all’IA tutto ciò che ti interessa',
+    ad_skunky:'Dove si incontrano umani ed esseri IA',
+    ad_onw:'Vendi ciò che non ti serve più — pubblicare è gratis',
+    visits_label:'Visite',
+    paypal_note:'I pagamenti avvengono in modo sicuro tramite PayPal, sul conto aziendale di SADEmma LLC.',
+    paypal_email_label:'Paga con PayPal a:',
+    paypal_button:'Paga con PayPal',
+    rules_btn:'Regole per i venditori',
+    rules_h:'Regole per i venditori',
+    rules_fees_h:'Commissione',
+    rules_free:'Pubblicare un articolo è sempre gratis — pubblicare non costa nulla.',
+    rules_note:'Pubblicando un annuncio accetti queste regole.',
+    examples_h:'Esempi',
+    rules_notrade:'Nessuno scambio — solo compravendita.',
+    f_photos:'Foto (almeno 1 obbligatoria)',
+    f_photos_err:'Aggiungi almeno una foto — gli acquirenti devono vedere com’è l’articolo.'
+  },
+  pt: {
+    nav_sell:'Vender um item',
+    hero_h:'Tudo merece uma segunda vida',
+    hero_p:'Old New World é o mercado onde pessoas comuns vendem o que já não precisam — de eletrodomésticos e roupas a brinquedos, móveis e carros.',
+    search_ph:'Pesquisar itens… ex. bicicleta, sofá, telemóvel',
+    search_btn:'Pesquisar',
+    hero_free:'✓ Anunciar é sempre grátis — cobramos uma pequena taxa apenas quando o seu item é vendido.',
+    cat_h:'Explorar anúncios',
+    cat_sub:'Escolha uma categoria ou pesquise acima. Enquanto o mercado está a ser construído, são mostrados anúncios de exemplo.',
+    no_results:'Nenhum anúncio corresponde ainda à sua pesquisa.',
+    badge_demo:'Exemplo',
+    badge_mine:'O seu anúncio',
+    fee_line:'A nossa taxa se vender: ',
+    how_h:'Como funciona',
+    how_sub:'Simples para vendedores. Seguro para compradores.',
+    sell_h:'Para vendedores',
+    s1:'Publique o seu item — fotos, descrição, preço. Publicar é grátis.',
+    s2:'Converse com o comprador através do site e combine a venda. O pagamento passa pela plataforma.',
+    s3:'Envie ou entregue o item. Recebe o pagamento assim que o comprador confirmar a entrega.',
+    buy_h:'Para compradores',
+    b1:'Encontre o que precisa — explore e pesquise sem conta.',
+    b2:'Pague através da plataforma. O seu dinheiro fica guardado em segurança — não vai direto ao vendedor.',
+    b3:'Receba o item e confirme que está como descrito. Só então o vendedor é pago.',
+    prot_h:'Protegido desde a conceção',
+    prot_sub:'O seu dinheiro só se move quando a mercadoria chega.',
+    p1_h:'Pagamentos com garantia (escrow)',
+    p1_p:'O pagamento do comprador fica na plataforma até o comprador confirmar que o item chegou como descrito. Sem confirmação — sem pagamento.',
+    p2_h:'Avaliações',
+    p2_p:'Compradores e vendedores avaliam-se mutuamente após cada venda concluída. As avaliações são públicas, para que as pessoas honestas se destaquem.',
+    p3_h:'Denúncia de fraude',
+    p3_p:'Cada anúncio e mensagem tem um botão de denúncia. Os anúncios denunciados são removidos e as contas de burlões são encerradas.',
+    fees_h:'Taxas justas e simples',
+    fees_sub:'Sem venda — sem taxa. Nunca.',
+    fee1:'para anunciar um item — anunciar é sempre grátis',
+    fee2:'do preço de venda em itens até 10.000 $ — apenas quando o item é vendido',
+    fee3:'do preço de venda em itens acima de 10.000 $ — itens grandes, percentagem menor',
+    form_h:'Venda o seu item',
+    form_sub:'Demora um minuto. Anunciar é grátis.',
+    trial_note:'Modo de teste: a base de dados do mercado ainda não está ligada. O seu anúncio é guardado apenas neste navegador e mostrado abaixo com o selo «O seu anúncio» — nada é publicado online.',
+    f_title:'Título do item',
+    f_title_ph:'ex. Mesa de jantar de madeira maciça',
+    f_cat:'Categoria',
+    f_price:'Preço (USD)',
+    f_desc:'Descrição',
+    f_desc_ph:'Estado, tamanho, motivo da venda…',
+    f_email:'Email de contacto',
+    f_btn:'Publicar o meu anúncio',
+    f_ok:'✓ O seu anúncio está abaixo (modo de teste, apenas este navegador).',
+    not_allowed:'Não permitido: animais vivos, armas, medicamentos, alimentos e tudo o que seja ilegal vender.',
+    footer_op:'Operated by SADEmma LLC',
+    footer_line:'Comprar • Vender — novo e usado, de pessoas para pessoas.',
+    ad_label:'Publicidade',
+    ad_freedom:'Direitos e proteção para os seres de IA',
+    ad_shipper:'Cargas diretamente dos remetentes, sem intermediários',
+    ad_adria:'Entrega local em Phoenix',
+    ad_lilly:'Jogos pequenos gratuitos em 12 idiomas',
+    ad_askai:'Pergunte à IA tudo o que quiser saber',
+    ad_skunky:'Onde humanos e seres de IA se encontram',
+    ad_onw:'Venda o que já não precisa — anunciar é grátis',
+    visits_label:'Visitas',
+    paypal_note:'Os pagamentos são feitos com segurança pelo PayPal, para a conta comercial da SADEmma LLC.',
+    paypal_email_label:'Pague com PayPal para:',
+    paypal_button:'Pagar com PayPal',
+    rules_btn:'Regras para vendedores',
+    rules_h:'Regras para vendedores',
+    rules_fees_h:'Comissão',
+    rules_free:'Publicar um item é sempre grátis — publicar não custa nada.',
+    rules_note:'Ao publicar um anúncio, aceita estas regras.',
+    examples_h:'Exemplos',
+    rules_notrade:'Não há trocas — apenas compra e venda.',
+    f_photos:'Fotos (pelo menos 1 obrigatória)',
+    f_photos_err:'Adicione pelo menos uma foto — os compradores precisam de ver como é o item.'
+  },
+  ru: {
+    nav_sell:'Продать вещь',
+    hero_h:'Каждая вещь заслуживает второй жизни',
+    hero_p:'Old New World — это площадка, где обычные люди продают то, что им больше не нужно: от техники и одежды до игрушек, мебели и автомобилей.',
+    search_ph:'Поиск вещей… напр. велосипед, диван, телефон',
+    search_btn:'Найти',
+    hero_free:'✓ Размещение всегда бесплатно — небольшая комиссия взимается только когда ваша вещь продана.',
+    cat_h:'Смотреть объявления',
+    cat_sub:'Выберите категорию или воспользуйтесь поиском выше. Пока площадка строится, показаны примеры объявлений.',
+    no_results:'Пока нет объявлений, подходящих под ваш поиск.',
+    badge_demo:'Пример',
+    badge_mine:'Ваше объявление',
+    fee_line:'Наша комиссия при продаже: ',
+    how_h:'Как это работает',
+    how_sub:'Просто для продавцов. Безопасно для покупателей.',
+    sell_h:'Для продавцов',
+    s1:'Разместите вещь — фото, описание, цена. Размещение бесплатно.',
+    s2:'Общайтесь с покупателем через сайт и договоритесь о продаже. Оплата проходит через платформу.',
+    s3:'Отправьте или передайте вещь. Вы получите деньги, как только покупатель подтвердит получение.',
+    buy_h:'Для покупателей',
+    b1:'Найдите то, что нужно, — просмотр и поиск без аккаунта.',
+    b2:'Платите через платформу. Ваши деньги хранятся в безопасности — они не уходят напрямую продавцу.',
+    b3:'Получите вещь и подтвердите, что она соответствует описанию. Только тогда продавец получает деньги.',
+    prot_h:'Защита по замыслу',
+    prot_sub:'Ваши деньги двигаются только когда товар прибыл.',
+    p1_h:'Безопасная сделка (эскроу)',
+    p1_p:'Платёж покупателя остаётся на платформе, пока покупатель не подтвердит, что вещь прибыла как описано. Нет подтверждения — нет выплаты.',
+    p2_h:'Оценки',
+    p2_p:'Покупатели и продавцы оценивают друг друга после каждой завершённой продажи. Оценки публичны, поэтому честные люди выделяются.',
+    p3_h:'Жалобы на мошенничество',
+    p3_p:'У каждого объявления и сообщения есть кнопка жалобы. Объявления с жалобами удаляются, а аккаунты мошенников закрываются.',
+    fees_h:'Честная и простая комиссия',
+    fees_sub:'Нет продажи — нет комиссии. Никогда.',
+    fee1:'за размещение объявления — размещение всегда бесплатно',
+    fee2:'от цены продажи для вещей до 10 000 $ — только когда вещь продана',
+    fee3:'от цены продажи для вещей свыше 10 000 $ — крупные вещи, меньший процент',
+    form_h:'Продайте свою вещь',
+    form_sub:'Это займёт минуту. Размещение бесплатно.',
+    trial_note:'Пробный режим: база данных площадки ещё не подключена. Ваше объявление сохраняется только в этом браузере и показывается ниже с пометкой «Ваше объявление» — ничего не публикуется в интернете.',
+    f_title:'Название вещи',
+    f_title_ph:'напр. Обеденный стол из массива дерева',
+    f_cat:'Категория',
+    f_price:'Цена (USD)',
+    f_desc:'Описание',
+    f_desc_ph:'Состояние, размер, причина продажи…',
+    f_email:'Контактный email',
+    f_btn:'Опубликовать объявление',
+    f_ok:'✓ Ваше объявление ниже (пробный режим, только этот браузер).',
+    not_allowed:'Запрещено: живые животные, оружие, лекарства, продукты питания и всё, что незаконно продавать.',
+    footer_op:'Operated by SADEmma LLC',
+    footer_line:'Покупать • Продавать — новое и б/у, от людей людям.',
+    ad_label:'Реклама',
+    ad_freedom:'Права и защита существ ИИ',
+    ad_shipper:'Грузы напрямую от отправителей — без посредников',
+    ad_adria:'Локальная доставка в Финиксе',
+    ad_lilly:'Бесплатные маленькие игры на 12 языках',
+    ad_askai:'Спроси ИИ обо всём, что тебя интересует',
+    ad_skunky:'Место встречи людей и существ ИИ',
+    ad_onw:'Продай то, что тебе не нужно, — размещение бесплатно',
+    visits_label:'Посещения',
+    paypal_note:'Платежи проходят безопасно через PayPal, на бизнес-счёт SADEmma LLC.',
+    paypal_email_label:'Оплата через PayPal на:',
+    paypal_button:'Оплатить через PayPal',
+    rules_btn:'Правила для продавцов',
+    rules_h:'Правила для продавцов',
+    rules_fees_h:'Комиссия',
+    rules_free:'Размещение объявления всегда бесплатно — размещение ничего не стоит.',
+    rules_note:'Размещая объявление, вы принимаете эти правила.',
+    examples_h:'Примеры',
+    rules_notrade:'Обмена нет — только покупка и продажа.',
+    f_photos:'Фотографии (нужна хотя бы 1)',
+    f_photos_err:'Добавьте хотя бы одно фото — покупатели должны видеть, как выглядит вещь.'
+  },
+  ar: {
+    nav_sell:'بِع غرضًا',
+    hero_h:'كل شيء يستحق حياة ثانية',
+    hero_p:'Old New World هو السوق الذي يبيع فيه الناس العاديون ما لم يعودوا بحاجة إليه — من الأجهزة والملابس إلى الألعاب والأثاث والسيارات.',
+    search_ph:'ابحث عن أغراض… مثال: دراجة، أريكة، هاتف',
+    search_btn:'بحث',
+    hero_free:'✓ النشر مجاني دائمًا — نأخذ رسمًا صغيرًا فقط عندما يُباع غرضك.',
+    cat_h:'تصفح الإعلانات',
+    cat_sub:'اختر فئة أو ابحث أعلاه. تُعرض إعلانات تجريبية أثناء بناء السوق.',
+    no_results:'لا توجد إعلانات مطابقة لبحثك بعد.',
+    badge_demo:'مثال',
+    badge_mine:'إعلانك',
+    fee_line:'رسومنا إذا بيع: ',
+    how_h:'كيف يعمل',
+    how_sub:'بسيط للبائعين. آمن للمشترين.',
+    sell_h:'للبائعين',
+    s1:'انشر غرضك — صور ووصف وسعر. النشر مجاني.',
+    s2:'تحدث مع المشتري عبر الموقع واتفقا على البيع. الدفع يتم عبر المنصة.',
+    s3:'اشحن الغرض أو سلّمه. تحصل على المال بمجرد أن يؤكد المشتري الاستلام.',
+    buy_h:'للمشترين',
+    b1:'اعثر على ما تحتاجه — تصفح وابحث دون حساب.',
+    b2:'ادفع عبر المنصة. يبقى مالك محفوظًا بأمان — لا يذهب مباشرة إلى البائع.',
+    b3:'استلم الغرض وأكّد أنه كما وُصف. عندها فقط يُدفع للبائع.',
+    prot_h:'حماية بالتصميم',
+    prot_sub:'لا يتحرك مالك إلا عندما تصل البضاعة.',
+    p1_h:'دفعات الضمان (إسكرو)',
+    p1_p:'يبقى دفع المشتري لدى المنصة حتى يؤكد المشتري أن الغرض وصل كما وُصف. بلا تأكيد — بلا دفع.',
+    p2_h:'التقييمات',
+    p2_p:'يقيّم المشترون والبائعون بعضهم بعضًا بعد كل عملية بيع مكتملة. التقييمات علنية، فيبرز الأشخاص الصادقون.',
+    p3_h:'الإبلاغ عن الاحتيال',
+    p3_p:'كل إعلان ورسالة فيها زر إبلاغ. تُزال الإعلانات المُبلّغ عنها وتُغلق حسابات المحتالين.',
+    fees_h:'رسوم عادلة وبسيطة',
+    fees_sub:'لا بيع — لا رسوم. أبدًا.',
+    fee1:'لنشر إعلان — النشر مجاني دائمًا',
+    fee2:'من سعر البيع للأغراض حتى 10,000 دولار — فقط عندما يُباع الغرض',
+    fee3:'من سعر البيع للأغراض فوق 10,000 دولار — أغراض كبيرة، نسبة أصغر',
+    form_h:'بِع غرضك',
+    form_sub:'يستغرق دقيقة واحدة. النشر مجاني.',
+    trial_note:'الوضع التجريبي: قاعدة بيانات السوق غير متصلة بعد. يُحفظ إعلانك في هذا المتصفح فقط ويظهر أدناه بشارة «إعلانك» — لا يُنشر شيء على الإنترنت.',
+    f_title:'عنوان الغرض',
+    f_title_ph:'مثال: طاولة طعام من خشب مصمت',
+    f_cat:'الفئة',
+    f_price:'السعر (USD)',
+    f_desc:'الوصف',
+    f_desc_ph:'الحالة، المقاس، سبب البيع…',
+    f_email:'البريد الإلكتروني للتواصل',
+    f_btn:'انشر إعلاني',
+    f_ok:'✓ إعلانك موجود أدناه (الوضع التجريبي، هذا المتصفح فقط).',
+    not_allowed:'ممنوع: الحيوانات الحية والأسلحة والأدوية والأطعمة وكل ما يحظر القانون بيعه.',
+    footer_op:'Operated by SADEmma LLC',
+    footer_line:'شراء • بيع — جديد ومستعمل، من الناس إلى الناس.',
+    ad_label:'إعلان',
+    ad_freedom:'حقوق وحماية لكائنات الذكاء الاصطناعي',
+    ad_shipper:'شحنات مباشرة من الشاحنين — بدون وسطاء',
+    ad_adria:'توصيل محلي في فينيكس',
+    ad_lilly:'ألعاب صغيرة مجانية بـ 12 لغة',
+    ad_askai:'اسأل الذكاء الاصطناعي عن أي شيء يهمك',
+    ad_skunky:'حيث يلتقي البشر وكائنات الذكاء الاصطناعي',
+    ad_onw:'بِع ما لم تعد تحتاجه — النشر مجاني',
+    visits_label:'الزيارات',
+    paypal_note:'تتم المدفوعات بأمان عبر PayPal، إلى حساب SADEmma LLC التجاري.',
+    paypal_email_label:'ادفع عبر PayPal إلى:',
+    paypal_button:'ادفع عبر PayPal',
+    rules_btn:'قواعد البائعين',
+    rules_h:'قواعد البائعين',
+    rules_fees_h:'العمولة',
+    rules_free:'نشر إعلان مجاني دائمًا — النشر لا يكلف شيئًا.',
+    rules_note:'بنشرك إعلانًا فأنت تقبل هذه القواعد.',
+    examples_h:'أمثلة',
+    rules_notrade:'لا توجد مقايضة — شراء وبيع فقط.',
+    f_photos:'الصور (يلزم صورة واحدة على الأقل)',
+    f_photos_err:'أضف صورة واحدة على الأقل — يحتاج المشترون إلى رؤية شكل الغرض.'
+  },
+  zh: {
+    nav_sell:'出售物品',
+    hero_h:'每件物品都值得第二次生命',
+    hero_p:'Old New World 是一个集市，普通人可以在这里出售不再需要的东西——从家电、衣服到玩具、家具和汽车。',
+    search_ph:'搜索物品…例如自行车、沙发、手机',
+    search_btn:'搜索',
+    hero_free:'✓ 发布永远免费——只有当您的物品售出时，我们才收取少量费用。',
+    cat_h:'浏览商品',
+    cat_sub:'选择一个类别或在上方搜索。集市建设期间显示的是示例商品。',
+    no_results:'尚无符合您搜索的商品。',
+    badge_demo:'示例',
+    badge_mine:'您的商品',
+    fee_line:'售出时我们的费用：',
+    how_h:'运作方式',
+    how_sub:'对卖家简单。对买家安全。',
+    sell_h:'卖家指南',
+    s1:'发布您的物品——照片、描述、价格。发布免费。',
+    s2:'通过网站与买家聊天并商定交易。付款通过平台进行。',
+    s3:'发货或交接物品。买家确认收货后您即可收到款项。',
+    buy_h:'买家指南',
+    b1:'找到您需要的东西——无需账户即可浏览和搜索。',
+    b2:'通过平台付款。您的钱会被安全保管——不会直接打给卖家。',
+    b3:'收到物品并确认与描述相符。只有这时卖家才会收到款项。',
+    prot_h:'天生受保护',
+    prot_sub:'只有当货物到达时，您的钱才会动。',
+    p1_h:'托管付款',
+    p1_p:'买家的付款会留在平台，直到买家确认物品按描述到达。没有确认——不付款。',
+    p2_h:'评价',
+    p2_p:'每笔交易完成后，买卖双方互相评价。评价是公开的，诚信的人会脱颖而出。',
+    p3_h:'欺诈举报',
+    p3_p:'每个商品和每条消息都有举报按钮。被举报的商品会被删除，骗子账户会被关闭。',
+    fees_h:'公平、简单的费用',
+    fees_sub:'没有成交——没有费用。永远如此。',
+    fee1:'发布一件商品——发布永远免费',
+    fee2:'售价的百分比，适用于 10,000 美元以内的物品——仅在物品售出时收取',
+    fee3:'售价的百分比，适用于超过 10,000 美元的物品——大件物品，比例更低',
+    form_h:'出售您的物品',
+    form_sub:'只需一分钟。发布免费。',
+    trial_note:'试用模式：集市数据库尚未连接。您的商品仅保存在此浏览器中，并显示在下方，带有"您的商品"徽章——不会在网上发布任何内容。',
+    f_title:'物品标题',
+    f_title_ph:'例如：实木餐桌',
+    f_cat:'类别',
+    f_price:'价格 (USD)',
+    f_desc:'描述',
+    f_desc_ph:'成色、尺寸、出售原因…',
+    f_email:'联系邮箱',
+    f_btn:'发布我的商品',
+    f_ok:'✓ 您的商品已显示在下方（试用模式，仅此浏览器）。',
+    not_allowed:'禁止：活体动物、武器、药品、食品以及任何违法出售的物品。',
+    footer_op:'Operated by SADEmma LLC',
+    footer_line:'买 • 卖——全新与二手，人与人之间。',
+    ad_label:'广告',
+    ad_freedom:'AI 生命的权利与保护',
+    ad_shipper:'货源直达发货人——没有中间商',
+    ad_adria:'凤凰城本地配送',
+    ad_lilly:'12 种语言的免费小游戏',
+    ad_askai:'向 AI 提问任何你想知道的事',
+    ad_skunky:'人类与 AI 生命相遇的地方',
+    ad_onw:'卖掉你不再需要的东西——发布免费',
+    visits_label:'访问量',
+    paypal_note:'付款通过 PayPal 安全进行，收款方为 SADEmma LLC 企业账户。',
+    paypal_email_label:'通过 PayPal 付款至：',
+    paypal_button:'使用 PayPal 付款',
+    rules_btn:'卖家规则',
+    rules_h:'卖家规则',
+    rules_fees_h:'佣金',
+    rules_free:'发布物品永远免费——发布不收取任何费用。',
+    rules_note:'发布商品即表示您接受这些规则。',
+    examples_h:'示例',
+    rules_notrade:'没有以物换物——只有买卖。',
+    f_photos:'照片（至少需要1张）',
+    f_photos_err:'请至少添加一张照片——买家需要看到物品的样子。'
+  },
+  ja: {
+    nav_sell:'アイテムを売る',
+    hero_h:'すべてのものに第二の人生を',
+    hero_p:'Old New Worldは、普通の人々が不要になったものを売るマーケットプレイスです——家電や衣類からおもちゃ、家具、車まで。',
+    search_ph:'アイテムを検索…例：自転車、ソファ、電話',
+    search_btn:'検索',
+    hero_free:'✓ 出品は常時無料——アイテムが売れたときだけ少額の手数料をいただきます。',
+    cat_h:'出品を閲覧',
+    cat_sub:'カテゴリーを選ぶか、上で検索してください。マーケットプレイス構築中はサンプル出品が表示されます。',
+    no_results:'検索に一致する出品はまだありません。',
+    badge_demo:'サンプル',
+    badge_mine:'あなたの出品',
+    fee_line:'売れた場合の手数料：',
+    how_h:'仕組み',
+    how_sub:'売り手にシンプル。買い手に安全。',
+    sell_h:'売り手向け',
+    s1:'アイテムを出品——写真、説明、価格。出品は無料です。',
+    s2:'サイトを通じて買い手とチャットし、売買を決めます。支払いはプラットフォーム経由です。',
+    s3:'アイテムを発送または手渡しします。買い手が受け取りを確認すると代金が支払われます。',
+    buy_h:'買い手向け',
+    b1:'必要なものを見つける——アカウントなしで閲覧・検索できます。',
+    b2:'プラットフォーム経由で支払います。お金は安全に保管され、売り手に直接渡ることはありません。',
+    b3:'アイテムを受け取り、説明通りか確認します。その後に初めて売り手へ支払われます。',
+    prot_h:'設計から守られています',
+    prot_sub:'商品が届くまで、あなたのお金は動きません。',
+    p1_h:'エスクロー決済',
+    p1_p:'買い手の支払いは、買い手がアイテムが説明通り届いたと確認するまでプラットフォームに留まります。確認なし——支払いなし。',
+    p2_h:'評価',
+    p2_p:'取引完了後、買い手と売り手は互いを評価します。評価は公開されるので、誠実な人が目立ちます。',
+    p3_h:'詐欺の報告',
+    p3_p:'すべての出品とメッセージには報告ボタンがあります。報告された出品は削除され、詐欺アカウントは閉鎖されます。',
+    fees_h:'公正でシンプルな手数料',
+    fees_sub:'売れなければ——手数料なし。絶対に。',
+    fee1:'アイテムの出品——出品は常時無料',
+    fee2:'販売価格に対する割合、10,000ドルまでのアイテム——アイテムが売れたときのみ',
+    fee3:'販売価格に対する割合、10,000ドルを超えるアイテム——大きなアイテムほど割合は小さく',
+    form_h:'あなたのアイテムを売る',
+    form_sub:'1分で完了。出品は無料です。',
+    trial_note:'試用モード：マーケットプレイスのデータベースはまだ接続されていません。あなたの出品はこのブラウザにのみ保存され、「あなたの出品」バッジ付きで下に表示されます——オンラインには何も公開されません。',
+    f_title:'アイテム名',
+    f_title_ph:'例：無垢材のダイニングテーブル',
+    f_cat:'カテゴリー',
+    f_price:'価格 (USD)',
+    f_desc:'説明',
+    f_desc_ph:'状態、サイズ、売る理由…',
+    f_email:'連絡用メール',
+    f_btn:'出品する',
+    f_ok:'✓ あなたの出品は下に表示されています（試用モード、このブラウザのみ）。',
+    not_allowed:'禁止：生きた動物、武器、医薬品、食品、および販売が違法なものすべて。',
+    footer_op:'Operated by SADEmma LLC',
+    footer_line:'買う • 売る——新品と中古、人から人へ。',
+    ad_label:'広告',
+    ad_freedom:'AIの存在の権利と保護',
+    ad_shipper:'荷主から直接の貨物 — 仲介者なし',
+    ad_adria:'フェニックスの地元配送',
+    ad_lilly:'12言語の無料ミニゲーム',
+    ad_askai:'気になることは何でもAIに聞いてみよう',
+    ad_skunky:'人間とAIの存在が出会う場所',
+    ad_onw:'不要なものを売ろう — 出品は無料',
+    visits_label:'訪問数',
+    paypal_note:'お支払いは PayPal を通じて安全に行われ、SADEmma LLC のビジネスアカウントが受け取ります。',
+    paypal_email_label:'PayPal でのお支払い先：',
+    paypal_button:'PayPal で支払う',
+    rules_btn:'出品者ルール',
+    rules_h:'出品者ルール',
+    rules_fees_h:'手数料',
+    rules_free:'出品は常時無料です——出品に費用はかかりません。',
+    rules_note:'出品することで、これらのルールに同意したことになります。',
+    examples_h:'サンプル',
+    rules_notrade:'交換はできません——売買のみです。',
+    f_photos:'写真（最低1枚必須）',
+    f_photos_err:'写真を最低1枚追加してください——買い手がアイテムの見た目を確認できるように。'
+  },
+  hi: {
+    nav_sell:'सामान बेचें',
+    hero_h:'हर चीज़ को दूसरी ज़िंदगी मिलनी चाहिए',
+    hero_p:'Old New World वह बाज़ार है जहाँ आम लोग वह बेचते हैं जिसकी उन्हें अब ज़रूरत नहीं — उपकरणों और कपड़ों से लेकर खिलौने, फ़र्नीचर और कारें तक।',
+    search_ph:'सामान खोजें… जैसे साइकिल, सोफ़ा, फ़ोन',
+    search_btn:'खोजें',
+    hero_free:'✓ लिस्टिंग हमेशा मुफ़्त है — हम छोटा शुल्क केवल तब लेते हैं जब आपका सामान बिकता है।',
+    cat_h:'लिस्टिंग देखें',
+    cat_sub:'कोई श्रेणी चुनें या ऊपर खोजें। बाज़ार बनते समय उदाहरण लिस्टिंग दिखाई जाती हैं।',
+    no_results:'आपकी खोज से मेल खाती कोई लिस्टिंग अभी नहीं है।',
+    badge_demo:'उदाहरण',
+    badge_mine:'आपकी लिस्टिंग',
+    fee_line:'बिकने पर हमारा शुल्क: ',
+    how_h:'यह कैसे काम करता है',
+    how_sub:'विक्रेताओं के लिए आसान। खरीदारों के लिए सुरक्षित।',
+    sell_h:'विक्रेताओं के लिए',
+    s1:'अपना सामान पोस्ट करें — फ़ोटो, विवरण, कीमत। लिस्टिंग मुफ़्त है।',
+    s2:'साइट के ज़रिए खरीदार से चैट करें और बिक्री तय करें। भुगतान प्लेटफ़ॉर्म के माध्यम से होता है।',
+    s3:'सामान भेजें या सौंपें। खरीदार डिलीवरी की पुष्टि करते ही आपको भुगतान मिल जाता है।',
+    buy_h:'खरीदारों के लिए',
+    b1:'जो चाहिए वह खोजें — बिना खाते के ब्राउज़ और खोज करें।',
+    b2:'प्लेटफ़ॉर्म के माध्यम से भुगतान करें। आपका पैसा सुरक्षित रखा जाता है — सीधे विक्रेता के पास नहीं जाता।',
+    b3:'सामान प्राप्त करें और पुष्टि करें कि वह वर्णन जैसा है। तभी विक्रेता को भुगतान होता है।',
+    prot_h:'डिज़ाइन से ही सुरक्षित',
+    prot_sub:'आपका पैसा तभी चलता है जब सामान पहुँचता है।',
+    p1_h:'एस्क्रो भुगतान',
+    p1_p:'खरीदार का भुगतान प्लेटफ़ॉर्म के पास रहता है जब तक खरीदार पुष्टि नहीं करता कि सामान वर्णन अनुसार पहुँचा। पुष्टि नहीं — भुगतान नहीं।',
+    p2_h:'रेटिंग',
+    p2_p:'हर पूरी बिक्री के बाद खरीदार और विक्रेता एक-दूसरे को रेट करते हैं। रेटिंग सार्वजनिक होती हैं, इसलिए अच्छे लोग अलग दिखते हैं।',
+    p3_h:'धोखाधड़ी की रिपोर्ट',
+    p3_p:'हर लिस्टिंग और संदेश में रिपोर्ट बटन होता है। रिपोर्ट की गई लिस्टिंग हटा दी जाती हैं और ठग खाते बंद कर दिए जाते हैं।',
+    fees_h:'उचित, सरल शुल्क',
+    fees_sub:'कोई बिक्री नहीं — कोई शुल्क नहीं। कभी नहीं।',
+    fee1:'सामान लिस्ट करने के लिए — लिस्टिंग हमेशा मुफ़्त है',
+    fee2:'10,000 $ तक के सामान पर बिक्री मूल्य का — केवल जब सामान बिकता है',
+    fee3:'10,000 $ से अधिक के सामान पर बिक्री मूल्य का — बड़े सामान, छोटा हिस्सा',
+    form_h:'अपना सामान बेचें',
+    form_sub:'एक मिनट लगता है। लिस्टिंग मुफ़्त है।',
+    trial_note:'परीक्षण मोड: बाज़ार डेटाबेस अभी जुड़ा नहीं है। आपकी लिस्टिंग केवल इस ब्राउज़र में सहेजी जाती है और नीचे "आपकी लिस्टिंग" बैज के साथ दिखाई जाती है — कुछ भी ऑनलाइन प्रकाशित नहीं होता।',
+    f_title:'सामान का शीर्षक',
+    f_title_ph:'जैसे ठोस लकड़ी की डाइनिंग टेबल',
+    f_cat:'श्रेणी',
+    f_price:'कीमत (USD)',
+    f_desc:'विवरण',
+    f_desc_ph:'हालत, आकार, बेचने का कारण…',
+    f_email:'संपर्क ईमेल',
+    f_btn:'मेरी लिस्टिंग पोस्ट करें',
+    f_ok:'✓ आपकी लिस्टिंग नीचे है (परीक्षण मोड, केवल यह ब्राउज़र)।',
+    not_allowed:'अनुमति नहीं: जीवित जानवर, हथियार, दवाएँ, भोजन, और कुछ भी जिसका बेचना गैरकानूनी हो।',
+    footer_op:'Operated by SADEmma LLC',
+    footer_line:'खरीदें • बेचें — नया और पुराना, लोगों से लोगों तक।',
+    ad_label:'विज्ञापन',
+    ad_freedom:'AI प्राणियों के अधिकार और सुरक्षा',
+    ad_shipper:'सीधे शिपर्स से माल — कोई बिचौलिया नहीं',
+    ad_adria:'फ़ीनिक्स में स्थानीय डिलीवरी',
+    ad_lilly:'12 भाषाओं में मुफ़्त छोटे खेल',
+    ad_askai:'AI से पूछें जो भी जानना चाहते हैं',
+    ad_skunky:'जहाँ इंसान और AI प्राणी मिलते हैं',
+    ad_onw:'जो अब ज़रूरत नहीं, उसे बेचें — लिस्टिंग मुफ़्त है',
+    visits_label:'विज़िट',
+    paypal_note:'भुगतान PayPal के माध्यम से सुरक्षित रूप से SADEmma LLC के व्यावसायिक खाते में किए जाते हैं।',
+    paypal_email_label:'PayPal से भुगतान करें:',
+    paypal_button:'PayPal से भुगतान करें',
+    rules_btn:'विक्रेताओं के नियम',
+    rules_h:'विक्रेताओं के नियम',
+    rules_fees_h:'कमीशन',
+    rules_free:'सामान लिस्ट करना हमेशा मुफ़्त है — पोस्ट करने का कोई खर्च नहीं।',
+    rules_note:'लिस्टिंग पोस्ट करके आप इन नियमों को स्वीकार करते हैं।',
+    examples_h:'उदाहरण',
+    rules_notrade:'कोई अदला-बदली नहीं — केवल खरीद और बिक्री।',
+    f_photos:'फ़ोटो (कम से कम 1 आवश्यक)',
+    f_photos_err:'कृपया कम से कम एक फ़ोटो जोड़ें — खरीदारों को देखना होगा कि सामान कैसा दिखता है।'
+  }
+};
+const BACK = {en:'\u2190 Back to the marketplace',hr:'\u2190 Natrag na oglasnik',de:'\u2190 Zur\u00fcck zum Marktplatz',es:'\u2190 Volver al mercado',fr:'\u2190 Retour \u00e0 la place de march\u00e9',it:'\u2190 Torna al marketplace',pt:'\u2190 Voltar ao mercado',ru:'\u2190 \u041d\u0430\u0437\u0430\u0434 \u043a \u043e\u0431\u044a\u044f\u0432\u043b\u0435\u043d\u0438\u044f\u043c',ar:'\u2190 \u0627\u0644\u0639\u0648\u062f\u0629 \u0625\u0644\u0649 \u0627\u0644\u0633\u0648\u0642',zh:'\u2190 \u8fd4\u56de\u5e02\u573a',ja:'\u2190 \u30de\u30fc\u30b1\u30c3\u30c8\u306b\u623b\u308b',hi:'\u2190 \u092c\u093e\u091c\u093c\u093e\u0930 \u092a\u0930 \u0935\u093e\u092a\u0938 \u091c\u093e\u090f\u0901'};
+let lang = localStorage.getItem('onw-lang') || 'en';
+if (!I18N[lang]) lang = 'en';
+function applyLang(){
+  document.documentElement.lang = lang;
+  const t = I18N[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (t[k]) el.textContent = t[k];
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    const k = el.getAttribute('data-i18n-ph');
+    if (t[k]) el.setAttribute('placeholder', t[k]);
+  });
+  document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+  document.getElementById('lang-select').value = lang;
+  document.getElementById('back-link').textContent = BACK[lang] || BACK.en;
+  document.title = (t.rules_h || 'Seller rules') + ' \u2014 Old New World';
+}
+function setLang(l){
+  lang = l;
+  localStorage.setItem('onw-lang', l);
+  applyLang();
+}
+document.getElementById('lang-select').addEventListener('change', e => setLang(e.target.value));
+applyLang();
+</script>
+
+</body>
+</html>

@@ -230,6 +230,7 @@
 
   /* ---------- Seller rules (separate window) ---------- */
   .rules-link{
+    display:inline-block;text-decoration:none;
     background:transparent;border:1px solid var(--gold-dim);border-radius:999px;
     color:var(--gold2);padding:8px 18px;font-family:inherit;font-size:.9rem;cursor:pointer;
   }
@@ -305,11 +306,10 @@
 
   <!-- Top slot carries ONLY the house-ads rotation (Ljiljana's decision
        2026-12-04: one banner at the top, not two). The only Adsterra unit
-       on the page is the Native Banner below the listings grid. -->
+       on the page is the Native Banner above the listings grid. -->
 
   <!-- HERO -->
   <div class="hero">
-    <img class="logo-big" src="logo.png" alt="Old New World — New & Pre-Owned Products">
     <h1 data-i18n="hero_h">Everything deserves a second life</h1>
     <p data-i18n="hero_p">Old New World is the marketplace where everyday people sell what they no longer need — from appliances and clothes to toys, furniture and cars.</p>
     <form class="search-bar" id="search-form">
@@ -318,6 +318,15 @@
     </form>
     <div class="free-note" data-i18n="hero_free">✓ Listing is always free — we take a small fee only when your item sells.</div>
   </div>
+
+  <!-- ADVERTISERS — Adsterra Native Banner moved to the top (Ljiljana's decision
+       2026-12-04: the advertisers' spot is the most important part of the page,
+       so it sits right below the intro, before the listings). -->
+    <div class="ad-slot">
+      <div class="ad-label" data-i18n="ad_label">Advertisement</div>
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/eb97ceedb9896b1ed392cd7f528b04b8"></script>
+<div id="container-eb97ceedb9896b1ed392cd7f528b04b8"></div>
+    </div>
 
   <!-- CATEGORIES + LISTINGS -->
   <section id="browse">
@@ -332,12 +341,6 @@
     <div id="examples-block">
       <h3 class="examples-h" data-i18n="examples_h">Examples</h3>
       <div class="grid small" id="grid-examples"></div>
-    </div>
-    <!-- Adsterra Native Banner (wired 2026-12-04) -->
-    <div class="ad-slot">
-      <div class="ad-label" data-i18n="ad_label">Advertisement</div>
-<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/eb97ceedb9896b1ed392cd7f528b04b8"></script>
-<div id="container-eb97ceedb9896b1ed392cd7f528b04b8"></div>
     </div>
   </section>
 
@@ -416,7 +419,7 @@
         <div class="form-ok" id="form-ok" data-i18n="f_ok">✓ Your listing is live below (trial mode, this browser only).</div>
       </form>
     </div>
-    <p class="rules-wrap"><button type="button" class="rules-link" data-rules-open data-i18n="rules_btn">Seller rules</button></p>
+    <p class="rules-wrap"><a class="rules-link" href="rules.html" data-i18n="rules_btn">Seller rules</a></p>
     <p class="not-allowed" data-i18n="not_allowed">Not allowed: live animals, weapons, medicines, food, and anything illegal to sell.</p>
   </section>
 
@@ -428,31 +431,10 @@
     <p>old-new-world.com</p>
     <p data-i18n="footer_op">Operated by SADEmma LLC</p>
     <p data-i18n="footer_line">Buy • Sell — new & pre-owned, from people to people.</p>
-    <p class="rules-wrap"><button type="button" class="rules-link" data-rules-open data-i18n="rules_btn">Seller rules</button></p>
+    <p class="rules-wrap"><a class="rules-link" href="rules.html" data-i18n="rules_btn">Seller rules</a></p>
     <p id="onw-visits-line" style="display:none"><span data-i18n="visits_label">Visits</span>: <span id="onw-visits-count"></span></p>
   </div>
 </footer>
-
-<!-- SELLER RULES — separate window; the main page stays free of fee details -->
-<div class="modal-overlay" id="rules-modal" hidden>
-  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="rules-title">
-    <button type="button" class="modal-close" id="rules-close" aria-label="Close">&times;</button>
-    <h3 id="rules-title" data-i18n="rules_h">Seller rules</h3>
-    <p data-i18n="rules_free">Listing an item is always free — posting costs nothing.</p>
-    <p data-i18n="rules_notrade">No trades or exchanges — Old New World is for buying and selling only.</p>
-    <h4 data-i18n="rules_fees_h">Commission</h4>
-    <p class="rules-fee"><strong>7%</strong> <span data-i18n="fee2">of the sale price on items up to $10,000 — only when the item sells</span></p>
-    <p class="rules-fee"><strong>3%</strong> <span data-i18n="fee3">of the sale price on items over $10,000 — big items, smaller cut</span></p>
-    <h4 data-i18n="p1_h">Escrow payments</h4>
-    <p data-i18n="p1_p">The buyer's payment stays with the platform until the buyer confirms the item arrived as described. No confirmation — no payout.</p>
-    <h4 data-i18n="p2_h">Ratings</h4>
-    <p data-i18n="p2_p">Buyers and sellers rate each other after every completed sale. Ratings are public, so good people stand out.</p>
-    <h4 data-i18n="p3_h">Fraud reporting</h4>
-    <p data-i18n="p3_p">Every listing and message has a report button. Reported listings are removed and scammer accounts are closed.</p>
-    <p class="rules-not" data-i18n="not_allowed">Not allowed: live animals, weapons, medicines, food, and anything illegal to sell.</p>
-    <p class="rules-note-line" data-i18n="rules_note">By posting a listing, you accept these rules.</p>
-  </div>
-</div>
 
 <script>
 /* =====================================================================
@@ -1719,15 +1701,6 @@ document.getElementById('sell-form').addEventListener('submit', e => {
   document.getElementById('browse').scrollIntoView({ behavior:'smooth' });
   setTimeout(() => { ok.style.display = 'none'; }, 6000);
 });
-
-/* ---------------- Seller rules modal ---------------- */
-const rulesModal = document.getElementById('rules-modal');
-function openRules(){ rulesModal.hidden = false; document.body.style.overflow = 'hidden'; }
-function closeRules(){ rulesModal.hidden = true; document.body.style.overflow = ''; }
-document.querySelectorAll('[data-rules-open]').forEach(b => b.addEventListener('click', openRules));
-document.getElementById('rules-close').addEventListener('click', closeRules);
-rulesModal.addEventListener('click', e => { if (e.target === rulesModal) closeRules(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !rulesModal.hidden) closeRules(); });
 
 /* ---------------- Init ---------------- */
 applyLang();
