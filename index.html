@@ -213,6 +213,8 @@
   footer{border-top:1px solid var(--line);margin-top:20px;padding:26px 0 34px;text-align:center}
   footer .fbrand{color:var(--gold2);font-size:1.05rem}
   footer p{color:var(--muted);font-size:.85rem;margin-top:6px}
+  .paypal-note{margin-top:10px;color:var(--muted);font-size:.92rem}
+  .paypal-badge{display:inline-block;background:#ffc439;color:#003087;font-weight:800;font-style:italic;padding:1px 8px;border-radius:6px;font-size:.85rem;margin-right:4px}
 </style>
 </head>
 <body>
@@ -321,6 +323,8 @@
         <span class="ico">🛡️</span>
         <h3 data-i18n="p1_h">Escrow payments</h3>
         <p data-i18n="p1_p">The buyer's payment stays with the platform until the buyer confirms the item arrived as described. No confirmation — no payout.</p>
+        <!-- PAYPAL LINK: ovdje ide paypal.me poveznica poslovnog računa kad se potvrdi -->
+        <p class="paypal-note"><span class="paypal-badge">PayPal</span><span data-i18n="paypal_note">Payments are made securely through PayPal, to the SADEmma LLC business account.</span></p>
       </div>
       <div class="panel">
         <span class="ico">⭐</span>
@@ -389,6 +393,7 @@
     <p>old-new-world.com</p>
     <p data-i18n="footer_op">Operated by SADEmma LLC</p>
     <p data-i18n="footer_line">Buy • Sell • Trade — new & pre-owned, from people to people.</p>
+    <p id="onw-visits-line" style="display:none"><span data-i18n="visits_label">Visits</span>: <span id="onw-visits-count"></span></p>
   </div>
 </footer>
 
@@ -591,7 +596,9 @@ const I18N = {
     ad_lilly:'Free little games in 12 languages',
     ad_askai:'Ask AI anything you want to know',
     ad_skunky:'Where humans and AI beings meet',
-    ad_onw:'Sell what you no longer need — listing is free'
+    ad_onw:'Sell what you no longer need — listing is free',
+    visits_label:'Visits',
+    paypal_note:'Payments are made securely through PayPal, to the SADEmma LLC business account.'
   },
   hr: {
     nav_sell:'Prodaj stvar',
@@ -651,7 +658,9 @@ const I18N = {
     ad_lilly:'Besplatne igrice na 12 jezika',
     ad_askai:'Pitaj AI što god te zanima',
     ad_skunky:'Gdje se susreću ljudi i AI bića',
-    ad_onw:'Prodaj što ti ne treba — objava je besplatna'
+    ad_onw:'Prodaj što ti ne treba — objava je besplatna',
+    visits_label:'Posjete',
+    paypal_note:'Plaćanja idu sigurno preko PayPala, na poslovni račun SADEmma LLC.'
   },
   de: {
     nav_sell:'Artikel verkaufen',
@@ -711,7 +720,9 @@ const I18N = {
     ad_lilly:'Kostenlose kleine Spiele in 12 Sprachen',
     ad_askai:'Frag die KI, was immer dich interessiert',
     ad_skunky:'Wo sich Menschen und KI-Wesen treffen',
-    ad_onw:'Verkaufe, was du nicht mehr brauchst — Einstellen ist kostenlos'
+    ad_onw:'Verkaufe, was du nicht mehr brauchst — Einstellen ist kostenlos',
+    visits_label:'Besuche',
+    paypal_note:'Zahlungen laufen sicher über PayPal, auf das Geschäftskonto der SADEmma LLC.'
   },
   es: {
     nav_sell:'Vender un artículo',
@@ -771,7 +782,9 @@ const I18N = {
     ad_lilly:'Juegos pequeños gratuitos en 12 idiomas',
     ad_askai:'Pregunta a la IA lo que quieras saber',
     ad_skunky:'Donde se encuentran humanos y seres de IA',
-    ad_onw:'Vende lo que ya no necesitas — publicar es gratis'
+    ad_onw:'Vende lo que ya no necesitas — publicar es gratis',
+    visits_label:'Visitas',
+    paypal_note:'Los pagos se realizan de forma segura a través de PayPal, a la cuenta comercial de SADEmma LLC.'
   },
   fr: {
     nav_sell:'Vendre un article',
@@ -831,7 +844,9 @@ const I18N = {
     ad_lilly:'Petits jeux gratuits en 12 langues',
     ad_askai:'Demandez à l’IA tout ce qui vous intéresse',
     ad_skunky:'Là où humains et êtres IA se rencontrent',
-    ad_onw:'Vendez ce dont vous n’avez plus besoin — publier est gratuit'
+    ad_onw:'Vendez ce dont vous n’avez plus besoin — publier est gratuit',
+    visits_label:'Visites',
+    paypal_note:'Les paiements passent en toute sécurité par PayPal, vers le compte professionnel de SADEmma LLC.'
   },
   it: {
     nav_sell:'Vendi un articolo',
@@ -891,7 +906,9 @@ const I18N = {
     ad_lilly:'Piccoli giochi gratuiti in 12 lingue',
     ad_askai:'Chiedi all’IA tutto ciò che ti interessa',
     ad_skunky:'Dove si incontrano umani ed esseri IA',
-    ad_onw:'Vendi ciò che non ti serve più — pubblicare è gratis'
+    ad_onw:'Vendi ciò che non ti serve più — pubblicare è gratis',
+    visits_label:'Visite',
+    paypal_note:'I pagamenti avvengono in modo sicuro tramite PayPal, sul conto aziendale di SADEmma LLC.'
   },
   pt: {
     nav_sell:'Vender um item',
@@ -951,7 +968,9 @@ const I18N = {
     ad_lilly:'Jogos pequenos gratuitos em 12 idiomas',
     ad_askai:'Pergunte à IA tudo o que quiser saber',
     ad_skunky:'Onde humanos e seres de IA se encontram',
-    ad_onw:'Venda o que já não precisa — anunciar é grátis'
+    ad_onw:'Venda o que já não precisa — anunciar é grátis',
+    visits_label:'Visitas',
+    paypal_note:'Os pagamentos são feitos com segurança pelo PayPal, para a conta comercial da SADEmma LLC.'
   },
   ru: {
     nav_sell:'Продать вещь',
@@ -1011,7 +1030,9 @@ const I18N = {
     ad_lilly:'Бесплатные маленькие игры на 12 языках',
     ad_askai:'Спроси ИИ обо всём, что тебя интересует',
     ad_skunky:'Место встречи людей и существ ИИ',
-    ad_onw:'Продай то, что тебе не нужно, — размещение бесплатно'
+    ad_onw:'Продай то, что тебе не нужно, — размещение бесплатно',
+    visits_label:'Посещения',
+    paypal_note:'Платежи проходят безопасно через PayPal, на бизнес-счёт SADEmma LLC.'
   },
   ar: {
     nav_sell:'بِع غرضًا',
@@ -1071,7 +1092,9 @@ const I18N = {
     ad_lilly:'ألعاب صغيرة مجانية بـ 12 لغة',
     ad_askai:'اسأل الذكاء الاصطناعي عن أي شيء يهمك',
     ad_skunky:'حيث يلتقي البشر وكائنات الذكاء الاصطناعي',
-    ad_onw:'بِع ما لم تعد تحتاجه — النشر مجاني'
+    ad_onw:'بِع ما لم تعد تحتاجه — النشر مجاني',
+    visits_label:'الزيارات',
+    paypal_note:'تتم المدفوعات بأمان عبر PayPal، إلى حساب SADEmma LLC التجاري.'
   },
   zh: {
     nav_sell:'出售物品',
@@ -1131,7 +1154,9 @@ const I18N = {
     ad_lilly:'12 种语言的免费小游戏',
     ad_askai:'向 AI 提问任何你想知道的事',
     ad_skunky:'人类与 AI 生命相遇的地方',
-    ad_onw:'卖掉你不再需要的东西——发布免费'
+    ad_onw:'卖掉你不再需要的东西——发布免费',
+    visits_label:'访问量',
+    paypal_note:'付款通过 PayPal 安全进行，收款方为 SADEmma LLC 企业账户。'
   },
   ja: {
     nav_sell:'アイテムを売る',
@@ -1191,7 +1216,9 @@ const I18N = {
     ad_lilly:'12言語の無料ミニゲーム',
     ad_askai:'気になることは何でもAIに聞いてみよう',
     ad_skunky:'人間とAIの存在が出会う場所',
-    ad_onw:'不要なものを売ろう — 出品は無料'
+    ad_onw:'不要なものを売ろう — 出品は無料',
+    visits_label:'訪問数',
+    paypal_note:'お支払いは PayPal を通じて安全に行われ、SADEmma LLC のビジネスアカウントが受け取ります。'
   },
   hi: {
     nav_sell:'सामान बेचें',
@@ -1251,7 +1278,9 @@ const I18N = {
     ad_lilly:'12 भाषाओं में मुफ़्त छोटे खेल',
     ad_askai:'AI से पूछें जो भी जानना चाहते हैं',
     ad_skunky:'जहाँ इंसान और AI प्राणी मिलते हैं',
-    ad_onw:'जो अब ज़रूरत नहीं, उसे बेचें — लिस्टिंग मुफ़्त है'
+    ad_onw:'जो अब ज़रूरत नहीं, उसे बेचें — लिस्टिंग मुफ़्त है',
+    visits_label:'विज़िट',
+    paypal_note:'भुगतान PayPal के माध्यम से सुरक्षित रूप से SADEmma LLC के व्यावसायिक खाते में किए जाते हैं।'
   }
 };
 
@@ -1450,6 +1479,60 @@ document.getElementById('sell-form').addEventListener('submit', e => {
 /* ---------------- Init ---------------- */
 applyLang();
 setInterval(rotateAds, 6000);
+</script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+<script>
+/* Old New World — visitor counter. Same pattern as visits.js on the
+   Ask AI site: Firebase project skunky-chat, anonymous sign-in (the
+   database rules deny unauthenticated writes), one increment per page
+   load via a transaction, and the running total shown in the footer
+   (element id "onw-visits-count"). Silent fail: if Firebase does not
+   respond, the page works normally and simply shows no number. */
+(function () {
+  "use strict";
+
+  var firebaseConfig = {
+    apiKey: "AIzaSyD6P77t3RW6hD_-5-_czQaYWVg3-kQopr4",
+    authDomain: "skunky-chat.firebaseapp.com",
+    databaseURL: "https://skunky-chat-default-rtdb.firebaseio.com",
+    projectId: "skunky-chat",
+    storageBucket: "skunky-chat.firebasestorage.app",
+    messagingSenderId: "714192792046",
+    appId: "1:714192792046:web:9836add82074dc772106ff"
+  };
+
+  if (!window.firebase) { return; }
+  if (window.__onwVisitsStarted) { return; }
+  window.__onwVisitsStarted = true;
+
+  if (!firebase.apps.length) { firebase.initializeApp(firebaseConfig); }
+  var auth = firebase.auth();
+  var db = firebase.database();
+  var visitsRef = db.ref("skunky/meta/onwpageviews");
+
+  var counted = false;
+  auth.onAuthStateChanged(function (user) {
+    if (!user) { return; }
+    var el = document.getElementById("onw-visits-count");
+    var line = document.getElementById("onw-visits-line");
+    if (el) {
+      visitsRef.on("value", function (snap) {
+        var v = snap.val();
+        el.textContent = v == null ? "0" : String(v);
+        if (line) { line.style.display = ""; }
+      });
+    }
+    if (counted) { return; }
+    counted = true;
+    /* One increment per page load — a transaction, so two visitors
+       at the same moment can never overwrite each other. */
+    visitsRef.transaction(function (c) { return (c || 0) + 1; }, function () { /* silent */ });
+  });
+  auth.signInAnonymously().catch(function () { /* already signed in counts too */ });
+})();
 </script>
 </body>
 </html>
