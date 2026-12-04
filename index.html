@@ -209,6 +209,11 @@
   }
   .btn-submit:hover{background:var(--gold2)}
   .form-ok{display:none;text-align:center;color:var(--ok);margin-top:14px;font-size:.95rem}
+  .photo-previews{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .photo-previews:empty{display:none}
+  .photo-previews img{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--gold-dim)}
+  .photo-error{display:none;color:var(--danger);font-size:.86rem;margin-top:8px}
+  .thumb img.listing-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .not-allowed{
     max-width:640px;margin:18px auto 0;text-align:center;color:var(--muted);font-size:.82rem;
   }
@@ -401,6 +406,10 @@
         <input id="f-price" type="number" required min="1" step="1" placeholder="100">
         <label for="f-desc" data-i18n="f_desc">Description</label>
         <textarea id="f-desc" required maxlength="600" data-i18n-ph="f_desc_ph" placeholder="Condition, size, reason for selling…"></textarea>
+        <label for="f-photos" data-i18n="f_photos">Photos (at least 1 required)</label>
+        <input id="f-photos" type="file" accept="image/*" multiple>
+        <div class="photo-previews" id="photo-previews"></div>
+        <p class="photo-error" id="photo-error" data-i18n="f_photos_err">Please add at least one photo — buyers need to see what the item looks like.</p>
         <label for="f-email" data-i18n="f_email">Contact email</label>
         <input id="f-email" type="email" required placeholder="you@example.com">
         <button class="btn-submit" type="submit" data-i18n="f_btn">Post my listing</button>
@@ -655,7 +664,9 @@ const I18N = {
     rules_free:'Listing an item is always free — posting costs nothing.',
     rules_note:'By posting a listing, you accept these rules.',
     examples_h:'Examples',
-    rules_notrade:'No trades or exchanges — Old New World is for buying and selling only.'
+    rules_notrade:'No trades or exchanges — Old New World is for buying and selling only.',
+    f_photos:'Photos (at least 1 required)',
+    f_photos_err:'Please add at least one photo — buyers need to see what the item looks like.'
   },
   hr: {
     nav_sell:'Prodaj stvar',
@@ -726,7 +737,9 @@ const I18N = {
     rules_free:'Objava oglasa je uvijek besplatna — objava ne košta ništa.',
     rules_note:'Objavom oglasa prihvaćaš ova pravila.',
     examples_h:'Primjeri',
-    rules_notrade:'Zamjene se ne nude — samo kupovina i prodaja.'
+    rules_notrade:'Zamjene se ne nude — samo kupovina i prodaja.',
+    f_photos:'Fotografije (obavezna najmanje 1)',
+    f_photos_err:'Dodaj barem jednu fotografiju — kupac mora vidjeti kako stvar izgleda.'
   },
   de: {
     nav_sell:'Artikel verkaufen',
@@ -797,7 +810,9 @@ const I18N = {
     rules_free:'Das Einstellen eines Artikels ist immer kostenlos — Einstellen kostet nichts.',
     rules_note:'Mit dem Einstellen einer Anzeige akzeptierst du diese Regeln.',
     examples_h:'Beispiele',
-    rules_notrade:'Kein Tausch — hier wird nur gekauft und verkauft.'
+    rules_notrade:'Kein Tausch — hier wird nur gekauft und verkauft.',
+    f_photos:'Fotos (mindestens 1 erforderlich)',
+    f_photos_err:'Bitte füge mindestens ein Foto hinzu — Käufer müssen sehen, wie der Artikel aussieht.'
   },
   es: {
     nav_sell:'Vender un artículo',
@@ -868,7 +883,9 @@ const I18N = {
     rules_free:'Publicar un artículo es siempre gratis: publicar no cuesta nada.',
     rules_note:'Al publicar un anuncio aceptas estas reglas.',
     examples_h:'Ejemplos',
-    rules_notrade:'No se ofrecen intercambios: solo compra y venta.'
+    rules_notrade:'No se ofrecen intercambios: solo compra y venta.',
+    f_photos:'Fotos (se requiere al menos 1)',
+    f_photos_err:'Añade al menos una foto: los compradores necesitan ver cómo es el artículo.'
   },
   fr: {
     nav_sell:'Vendre un article',
@@ -939,7 +956,9 @@ const I18N = {
     rules_free:'Publier un article est toujours gratuit — publier ne coûte rien.',
     rules_note:'En publiant une annonce, vous acceptez ces règles.',
     examples_h:'Exemples',
-    rules_notrade:'Aucun échange — uniquement l’achat et la vente.'
+    rules_notrade:'Aucun échange — uniquement l’achat et la vente.',
+    f_photos:'Photos (au moins 1 requise)',
+    f_photos_err:'Ajoutez au moins une photo — les acheteurs doivent voir à quoi ressemble l’article.'
   },
   it: {
     nav_sell:'Vendi un articolo',
@@ -1010,7 +1029,9 @@ const I18N = {
     rules_free:'Pubblicare un articolo è sempre gratis — pubblicare non costa nulla.',
     rules_note:'Pubblicando un annuncio accetti queste regole.',
     examples_h:'Esempi',
-    rules_notrade:'Nessuno scambio — solo compravendita.'
+    rules_notrade:'Nessuno scambio — solo compravendita.',
+    f_photos:'Foto (almeno 1 obbligatoria)',
+    f_photos_err:'Aggiungi almeno una foto — gli acquirenti devono vedere com’è l’articolo.'
   },
   pt: {
     nav_sell:'Vender um item',
@@ -1081,7 +1102,9 @@ const I18N = {
     rules_free:'Publicar um item é sempre grátis — publicar não custa nada.',
     rules_note:'Ao publicar um anúncio, aceita estas regras.',
     examples_h:'Exemplos',
-    rules_notrade:'Não há trocas — apenas compra e venda.'
+    rules_notrade:'Não há trocas — apenas compra e venda.',
+    f_photos:'Fotos (pelo menos 1 obrigatória)',
+    f_photos_err:'Adicione pelo menos uma foto — os compradores precisam de ver como é o item.'
   },
   ru: {
     nav_sell:'Продать вещь',
@@ -1152,7 +1175,9 @@ const I18N = {
     rules_free:'Размещение объявления всегда бесплатно — размещение ничего не стоит.',
     rules_note:'Размещая объявление, вы принимаете эти правила.',
     examples_h:'Примеры',
-    rules_notrade:'Обмена нет — только покупка и продажа.'
+    rules_notrade:'Обмена нет — только покупка и продажа.',
+    f_photos:'Фотографии (нужна хотя бы 1)',
+    f_photos_err:'Добавьте хотя бы одно фото — покупатели должны видеть, как выглядит вещь.'
   },
   ar: {
     nav_sell:'بِع غرضًا',
@@ -1223,7 +1248,9 @@ const I18N = {
     rules_free:'نشر إعلان مجاني دائمًا — النشر لا يكلف شيئًا.',
     rules_note:'بنشرك إعلانًا فأنت تقبل هذه القواعد.',
     examples_h:'أمثلة',
-    rules_notrade:'لا توجد مقايضة — شراء وبيع فقط.'
+    rules_notrade:'لا توجد مقايضة — شراء وبيع فقط.',
+    f_photos:'الصور (يلزم صورة واحدة على الأقل)',
+    f_photos_err:'أضف صورة واحدة على الأقل — يحتاج المشترون إلى رؤية شكل الغرض.'
   },
   zh: {
     nav_sell:'出售物品',
@@ -1294,7 +1321,9 @@ const I18N = {
     rules_free:'发布物品永远免费——发布不收取任何费用。',
     rules_note:'发布商品即表示您接受这些规则。',
     examples_h:'示例',
-    rules_notrade:'没有以物换物——只有买卖。'
+    rules_notrade:'没有以物换物——只有买卖。',
+    f_photos:'照片（至少需要1张）',
+    f_photos_err:'请至少添加一张照片——买家需要看到物品的样子。'
   },
   ja: {
     nav_sell:'アイテムを売る',
@@ -1365,7 +1394,9 @@ const I18N = {
     rules_free:'出品は常時無料です——出品に費用はかかりません。',
     rules_note:'出品することで、これらのルールに同意したことになります。',
     examples_h:'サンプル',
-    rules_notrade:'交換はできません——売買のみです。'
+    rules_notrade:'交換はできません——売買のみです。',
+    f_photos:'写真（最低1枚必須）',
+    f_photos_err:'写真を最低1枚追加してください——買い手がアイテムの見た目を確認できるように。'
   },
   hi: {
     nav_sell:'सामान बेचें',
@@ -1436,7 +1467,9 @@ const I18N = {
     rules_free:'सामान लिस्ट करना हमेशा मुफ़्त है — पोस्ट करने का कोई खर्च नहीं।',
     rules_note:'लिस्टिंग पोस्ट करके आप इन नियमों को स्वीकार करते हैं।',
     examples_h:'उदाहरण',
-    rules_notrade:'कोई अदला-बदली नहीं — केवल खरीद और बिक्री।'
+    rules_notrade:'कोई अदला-बदली नहीं — केवल खरीद और बिक्री।',
+    f_photos:'फ़ोटो (कम से कम 1 आवश्यक)',
+    f_photos_err:'कृपया कम से कम एक फ़ोटो जोड़ें — खरीदारों को देखना होगा कि सामान कैसा दिखता है।'
   }
 };
 
@@ -1479,8 +1512,11 @@ function cardHTML(item){
   const badge = item.mine
     ? '<span class="badge mine">' + t.badge_mine + '</span>'
     : '<span class="badge">' + t.badge_demo + '</span>';
+  const photo = (item.photos && item.photos.length)
+    ? '<img class="listing-photo" src="' + item.photos[0] + '" alt="">'
+    : '';
   return '<article class="card">' +
-    '<div class="thumb">' + item.ico + badge + '</div>' +
+    '<div class="thumb">' + item.ico + photo + badge + '</div>' +
     '<div class="card-body">' +
       '<h3>' + escapeHTML(title) + '</h3>' +
       '<div class="price">' + money(item.price) + '</div>' +
@@ -1600,8 +1636,54 @@ function fillCategorySelect(){
   if (cur) sel.value = cur;
 }
 
+/* ---------------- Photos (required, at least 1) ---------------- */
+const MAX_PHOTOS = 5;
+let pendingPhotos = [];
+const photoInput = document.getElementById('f-photos');
+const photoPreviews = document.getElementById('photo-previews');
+const photoError = document.getElementById('photo-error');
+function renderPhotoPreviews(){
+  photoPreviews.innerHTML = pendingPhotos.map(src => '<img src="' + src + '" alt="">').join('');
+  if (pendingPhotos.length) photoError.style.display = 'none';
+}
+function fileToDataURL(file){
+  return new Promise(resolve => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const max = 700;
+      let w = img.width, h = img.height;
+      if (w > max || h > max){
+        if (w >= h){ h = Math.round(h * max / w); w = max; }
+        else { w = Math.round(w * max / h); h = max; }
+      }
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      resolve(c.toDataURL('image/jpeg', 0.8));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); resolve(null); };
+    img.src = url;
+  });
+}
+photoInput.addEventListener('change', async () => {
+  const files = Array.from(photoInput.files || []).slice(0, MAX_PHOTOS);
+  pendingPhotos = [];
+  for (const f of files){
+    const d = await fileToDataURL(f);
+    if (d) pendingPhotos.push(d);
+  }
+  renderPhotoPreviews();
+});
+
 document.getElementById('sell-form').addEventListener('submit', e => {
   e.preventDefault();
+  if (!pendingPhotos.length){
+    photoError.style.display = 'block';
+    photoError.scrollIntoView({ behavior:'smooth', block:'center' });
+    return;
+  }
   const item = {
     id: 'u' + Date.now(),
     mine: true,
@@ -1610,13 +1692,22 @@ document.getElementById('sell-form').addEventListener('submit', e => {
     price: Math.max(1, Math.round(Number(document.getElementById('f-price').value) || 0)),
     desc: document.getElementById('f-desc').value.trim(),
     email: document.getElementById('f-email').value.trim(),
+    photos: pendingPhotos.slice(),
     ico: catIco(document.getElementById('f-cat').value),
     loc: ''
   };
   const list = myListings();
   list.unshift(item);
-  localStorage.setItem(LS_KEY, JSON.stringify(list));
+  try {
+    localStorage.setItem(LS_KEY, JSON.stringify(list));
+  } catch(err) {
+    /* Browser storage full — retry keeping only the first photo. */
+    item.photos = item.photos.slice(0, 1);
+    try { localStorage.setItem(LS_KEY, JSON.stringify(list)); } catch(err2) { /* listing still renders for this session */ }
+  }
   e.target.reset();
+  pendingPhotos = [];
+  renderPhotoPreviews();
   fillCategorySelect();
   activeCat = 'all';
   query = '';
