@@ -289,9 +289,11 @@
   }
   .modal-close:hover{color:var(--gold2)}
   [dir="rtl"] .modal-close{right:auto;left:12px}
+  .launch-bar{background:var(--gold,#c9a227);color:#1a1405;text-align:center;font-weight:600;padding:8px 14px;font-size:15px;letter-spacing:.02em}
 </style>
 </head>
 <body>
+<div class="launch-bar" data-i18n="launch_note">The platform officially launches on January 1.</div>
 
 <header>
   <div class="wrap header-in">
@@ -673,6 +675,7 @@ const AUCTION_LISTINGS = [
 const I18N = {
   en: {
     nav_sell:'Sell an item',
+    launch_note:'The platform officially launches on January 1.',
     hero_h:'Everything deserves a second life',
     hero_p:'Old New World is the marketplace where everyday people sell what they no longer need — from appliances and clothes to toys, furniture and cars.',
     search_ph:'Search items… e.g. bicycle, sofa, phone',
@@ -756,6 +759,7 @@ const I18N = {
   },
   hr: {
     nav_sell:'Prodaj stvar',
+    launch_note:'Platforma službeno počinje s radom 1. siječnja.',
     hero_h:'Sve zaslužuje drugi život',
     hero_p:'Old New World je oglasnik gdje obični ljudi prodaju ono što im više ne treba — od aparata i garderobe do igračaka, namještaja i auta.',
     search_ph:'Pretraži stvari… npr. bicikl, kauč, mobitel',
@@ -839,6 +843,7 @@ const I18N = {
   },
   de: {
     nav_sell:'Artikel verkaufen',
+    launch_note:'Die Plattform startet offiziell am 1. Januar.',
     hero_h:'Alles verdient ein zweites Leben',
     hero_p:'Old New World ist der Marktplatz, auf dem ganz normale Menschen verkaufen, was sie nicht mehr brauchen — von Geräten und Kleidung bis zu Spielzeug, Möbeln und Autos.',
     search_ph:'Artikel suchen… z. B. Fahrrad, Sofa, Handy',
@@ -922,6 +927,7 @@ const I18N = {
   },
   es: {
     nav_sell:'Vender un artículo',
+    launch_note:'La plataforma comienza oficialmente el 1 de enero.',
     hero_h:'Todo merece una segunda vida',
     hero_p:'Old New World es el mercado donde la gente común vende lo que ya no necesita: desde electrodomésticos y ropa hasta juguetes, muebles y coches.',
     search_ph:'Buscar artículos… ej. bicicleta, sofá, teléfono',
@@ -1005,6 +1011,7 @@ const I18N = {
   },
   fr: {
     nav_sell:'Vendre un article',
+    launch_note:'La plateforme démarre officiellement le 1er janvier.',
     hero_h:'Tout mérite une seconde vie',
     hero_p:'Old New World est la place de marché où les gens ordinaires vendent ce dont ils n’ont plus besoin — des appareils et vêtements aux jouets, meubles et voitures.',
     search_ph:'Rechercher des articles… ex. vélo, canapé, téléphone',
@@ -1088,6 +1095,7 @@ const I18N = {
   },
   it: {
     nav_sell:'Vendi un articolo',
+    launch_note:'La piattaforma parte ufficialmente il 1° gennaio.',
     hero_h:'Tutto merita una seconda vita',
     hero_p:'Old New World è il mercato dove la gente comune vende ciò che non le serve più — dagli elettrodomestici e vestiti ai giocattoli, mobili e auto.',
     search_ph:'Cerca articoli… es. bicicletta, divano, telefono',
@@ -1171,6 +1179,7 @@ const I18N = {
   },
   pt: {
     nav_sell:'Vender um item',
+    launch_note:'A plataforma começa oficialmente em 1 de janeiro.',
     hero_h:'Tudo merece uma segunda vida',
     hero_p:'Old New World é o mercado onde pessoas comuns vendem o que já não precisam — de eletrodomésticos e roupas a brinquedos, móveis e carros.',
     search_ph:'Pesquisar itens… ex. bicicleta, sofá, telemóvel',
@@ -1254,6 +1263,7 @@ const I18N = {
   },
   ru: {
     nav_sell:'Продать вещь',
+    launch_note:'Платформа официально начинает работу 1 января.',
     hero_h:'Каждая вещь заслуживает второй жизни',
     hero_p:'Old New World — это площадка, где обычные люди продают то, что им больше не нужно: от техники и одежды до игрушек, мебели и автомобилей.',
     search_ph:'Поиск вещей… напр. велосипед, диван, телефон',
@@ -1337,6 +1347,7 @@ const I18N = {
   },
   ar: {
     nav_sell:'بِع غرضًا',
+    launch_note:'تنطلق المنصة رسميًا في 1 يناير.',
     hero_h:'كل شيء يستحق حياة ثانية',
     hero_p:'Old New World هو السوق الذي يبيع فيه الناس العاديون ما لم يعودوا بحاجة إليه — من الأجهزة والملابس إلى الألعاب والأثاث والسيارات.',
     search_ph:'ابحث عن أغراض… مثال: دراجة، أريكة، هاتف',
@@ -1420,6 +1431,7 @@ const I18N = {
   },
   zh: {
     nav_sell:'出售物品',
+    launch_note:'平台将于1月1日正式上线。',
     hero_h:'每件物品都值得第二次生命',
     hero_p:'Old New World 是一个集市，普通人可以在这里出售不再需要的东西——从家电、衣服到玩具、家具和汽车。',
     search_ph:'搜索物品…例如自行车、沙发、手机',
@@ -1503,6 +1515,7 @@ const I18N = {
   },
   ja: {
     nav_sell:'アイテムを売る',
+    launch_note:'プラットフォームは1月1日に正式にオープンします。',
     hero_h:'すべてのものに第二の人生を',
     hero_p:'Old New Worldは、普通の人々が不要になったものを売るマーケットプレイスです——家電や衣類からおもちゃ、家具、車まで。',
     search_ph:'アイテムを検索…例：自転車、ソファ、電話',
@@ -1586,6 +1599,7 @@ const I18N = {
   },
   hi: {
     nav_sell:'सामान बेचें',
+    launch_note:'प्लेटफ़ॉर्म आधिकारिक रूप से 1 जनवरी को शुरू होगा।',
     hero_h:'हर चीज़ को दूसरी ज़िंदगी मिलनी चाहिए',
     hero_p:'Old New World वह बाज़ार है जहाँ आम लोग वह बेचते हैं जिसकी उन्हें अब ज़रूरत नहीं — उपकरणों और कपड़ों से लेकर खिलौने, फ़र्नीचर और कारें तक।',
     search_ph:'सामान खोजें… जैसे साइकिल, सोफ़ा, फ़ोन',
