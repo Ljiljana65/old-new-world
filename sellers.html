@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sell on Old New World — Seller registration</title>
+<meta name="description" content="Register as a seller on Old New World (old-new-world.com). Your own store page, your own terms. Commission 7% up to $10,000, 3% above — only when an item sells. Listing is always free.">
+<style>
+  :root{
+    --bg:#0b0e1a;
+    --bg2:#11152a;
+    --card:#161b36;
+    --card2:#1c2242;
+    --gold:#d4af37;
+    --gold2:#f0d47a;
+    --gold-dim:#8a7326;
+    --text:#f2ead2;
+    --muted:#b9b294;
+    --line:#2a3054;
+    --ok:#57c785;
+    --danger:#e06c5c;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:radial-gradient(1200px 600px at 50% -100px,#1d2450 0%,var(--bg) 55%);
+    color:var(--text);
+    font-family:Georgia,'Times New Roman',serif;
+    line-height:1.55;
+    min-height:100vh;
+  }
+  a{color:var(--gold2)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,14,26,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-in{display:flex;align-items:center;gap:12px;padding:10px 0}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .brand img{height:46px;width:auto;border-radius:8px}
+  .brand .bname{font-size:1.15rem;color:var(--gold2);letter-spacing:.5px;line-height:1.1}
+  .brand .bsub{font-size:.68rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+  .spacer{flex:1}
+  .lang-select{
+    background:var(--card);border:1px solid var(--gold-dim);border-radius:999px;
+    color:var(--text);padding:7px 12px;font-family:inherit;font-size:.85rem;cursor:pointer;outline:0;
+    max-width:160px;
+  }
+  .lang-select:focus{border-color:var(--gold)}
+  [dir="rtl"] .badge{left:auto;right:8px}
+  [dir="rtl"] .chip .ico{margin-right:0;margin-left:6px}
+  .btn-sell-head{
+    background:var(--gold);color:#141414;border:0;border-radius:999px;
+    padding:8px 16px;font-family:inherit;font-weight:bold;font-size:.9rem;cursor:pointer;
+    text-decoration:none;white-space:nowrap;
+  }
+  .btn-sell-head:hover{background:var(--gold2)}
+
+  /* ---------- House ads (top banner) ---------- */
+  .ad-slot{
+    margin:18px 0 0;border:1px solid var(--line);border-radius:var(--radius);
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    padding:10px 14px 14px;
+  }
+  .ad-label{
+    font-size:.62rem;letter-spacing:2px;text-transform:uppercase;
+    color:var(--muted);text-align:center;margin-bottom:8px;
+  }
+  .ad-card{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;gap:2px;height:64px;text-decoration:none;
+    transition:opacity .45s ease;
+  }
+  .ad-name{font-size:1.08rem;color:var(--gold2)}
+  .ad-card:hover .ad-name{color:var(--gold)}
+  .ad-text{color:var(--muted);font-size:.9rem}
+
+  /* ---------- Hero ---------- */
+  .hero{text-align:center;padding:44px 0 26px}
+  .hero img.logo-big{max-width:min(520px,92vw);height:auto;filter:drop-shadow(0 8px 30px rgba(212,175,55,.25))}
+  .hero h1{font-size:clamp(1.5rem,4.5vw,2.3rem);color:var(--gold2);margin:18px 0 8px;font-weight:normal}
+  .hero p{color:var(--muted);max-width:620px;margin:0 auto 22px;font-size:clamp(.95rem,2.6vw,1.08rem)}
+  .search-bar{
+    display:flex;gap:8px;max-width:640px;margin:0 auto;
+    background:var(--card);border:1px solid var(--gold-dim);border-radius:999px;padding:6px;
+  }
+  .search-bar input{
+    flex:1;background:transparent;border:0;outline:0;color:var(--text);
+    font-family:inherit;font-size:1rem;padding:8px 14px;min-width:0;
+  }
+  .search-bar input::placeholder{color:var(--muted)}
+  .search-bar button{
+    background:var(--gold);color:#141414;border:0;border-radius:999px;
+    padding:10px 22px;font-family:inherit;font-weight:bold;cursor:pointer;font-size:.95rem;
+  }
+  .search-bar button:hover{background:var(--gold2)}
+  .hero .free-note{margin-top:14px;font-size:.9rem;color:var(--ok)}
+
+  /* ---------- Sections ---------- */
+  section{padding:30px 0}
+  h2.sec{
+    font-size:clamp(1.25rem,3.4vw,1.7rem);color:var(--gold2);font-weight:normal;
+    text-align:center;margin-bottom:6px;
+  }
+  .sec-sub{text-align:center;color:var(--muted);margin-bottom:20px;font-size:.95rem}
+  .gold-rule{width:70px;height:2px;background:var(--gold);margin:10px auto 0;border-radius:2px;opacity:.7}
+
+  /* ---------- Categories ---------- */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .chip{
+    background:var(--card);border:1px solid var(--line);color:var(--text);
+    border-radius:999px;padding:8px 16px;font-family:inherit;font-size:.92rem;cursor:pointer;
+  }
+  .chip:hover{border-color:var(--gold-dim)}
+  .chip.active{background:var(--gold);color:#141414;border-color:var(--gold);font-weight:bold}
+  .chip .ico{margin-right:6px}
+
+  /* ---------- Listings grid ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+  .card{
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .card:hover{border-color:var(--gold-dim)}
+  .thumb{
+    height:130px;display:flex;align-items:center;justify-content:center;
+    font-size:3.4rem;background:radial-gradient(200px 120px at 50% 40%,#2a3160,#141a38);
+    border-bottom:1px solid var(--line);position:relative;
+  }
+  .badge{
+    position:absolute;top:8px;left:8px;font-size:.66rem;letter-spacing:1px;text-transform:uppercase;
+    background:rgba(11,14,26,.85);color:var(--gold2);border:1px solid var(--gold-dim);
+    padding:3px 8px;border-radius:999px;
+  }
+  .badge.mine{background:var(--ok);color:#0c2417;border-color:var(--ok);font-weight:bold}
+  .card-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .card h3{font-size:1.02rem;font-weight:normal;color:var(--text)}
+  .price{color:var(--gold2);font-size:1.15rem}
+  .meta{color:var(--muted);font-size:.82rem;display:flex;justify-content:space-between;gap:8px}
+  .card .desc{color:var(--muted);font-size:.86rem;flex:1}
+  .empty-note{text-align:center;color:var(--muted);padding:26px 0;display:none}
+
+  /* ---------- Examples (demo listings, smaller block) ---------- */
+  .examples-h{
+    text-align:center;color:var(--gold2);font-weight:normal;
+    font-size:1.05rem;letter-spacing:1px;text-transform:uppercase;
+    margin:28px 0 12px;
+  }
+  .grid.small{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+  .grid.small .thumb{height:82px;font-size:2.1rem}
+  .grid.small .card-body{padding:9px 11px 11px;gap:4px}
+  .grid.small .card h3{font-size:.9rem}
+  .grid.small .price{font-size:1rem}
+  .grid.small .meta{font-size:.74rem}
+  .grid.small .desc{font-size:.78rem}
+  .grid.small .badge{font-size:.58rem;padding:2px 6px}
+
+  /* ---------- Steps / info cards ---------- */
+  .cols{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:760px){.cols{grid-template-columns:1fr 1fr}}
+  .panel{
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--line);border-radius:var(--radius);padding:20px;
+  }
+  .panel h3{color:var(--gold2);font-weight:normal;font-size:1.15rem;margin-bottom:12px;text-align:center}
+  .step{display:flex;gap:12px;margin-bottom:14px}
+  .step:last-child{margin-bottom:0}
+  .num{
+    flex:0 0 30px;height:30px;border-radius:50%;background:var(--gold);color:#141414;
+    display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:.95rem;
+  }
+  .step p{font-size:.94rem;color:var(--text)}
+  .step p small{display:block;color:var(--muted);font-size:.82rem}
+
+  /* ---------- Protection ---------- */
+  .prot{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:760px){.prot{grid-template-columns:repeat(3,1fr)}}
+  .prot .panel{text-align:center}
+  .prot .ico{font-size:2.2rem;display:block;margin-bottom:8px}
+  .prot p{color:var(--muted);font-size:.9rem}
+  .prot h3{margin-bottom:8px}
+
+  /* ---------- Sell form ---------- */
+  .form-panel{
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;max-width:640px;margin:0 auto;
+  }
+  .form-panel label{display:block;font-size:.88rem;color:var(--gold2);margin:14px 0 5px}
+  .form-panel label:first-child{margin-top:0}
+  .form-panel input,.form-panel select,.form-panel textarea{
+    width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;
+    color:var(--text);font-family:inherit;font-size:.98rem;padding:10px 12px;outline:0;
+  }
+  .form-panel input:focus,.form-panel select:focus,.form-panel textarea:focus{border-color:var(--gold)}
+  .form-panel textarea{resize:vertical;min-height:84px}
+  .trial-note{
+    background:rgba(212,175,55,.08);border:1px solid var(--gold-dim);border-radius:10px;
+    padding:10px 12px;font-size:.85rem;color:var(--gold2);margin-bottom:16px;
+  }
+  .btn-submit{
+    margin-top:18px;width:100%;background:var(--gold);color:#141414;border:0;border-radius:999px;
+    padding:13px;font-family:inherit;font-weight:bold;font-size:1rem;cursor:pointer;
+  }
+  .btn-submit:hover{background:var(--gold2)}
+  .form-ok{display:none;text-align:center;color:var(--ok);margin-top:14px;font-size:.95rem}
+  .photo-previews{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .photo-previews:empty{display:none}
+  .photo-previews img{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--gold-dim)}
+  .photo-error{display:none;color:var(--danger);font-size:.86rem;margin-top:8px}
+  .thumb img.listing-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .not-allowed{
+    max-width:640px;margin:18px auto 0;text-align:center;color:var(--muted);font-size:.82rem;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{border-top:1px solid var(--line);margin-top:20px;padding:26px 0 34px;text-align:center}
+  footer .fbrand{color:var(--gold2);font-size:1.05rem}
+  footer p{color:var(--muted);font-size:.85rem;margin-top:6px}
+  .paypal-note{margin-top:10px;color:var(--muted);font-size:.92rem}
+  .paypal-badge{display:inline-block;background:#ffc439;color:#003087;font-weight:800;font-style:italic;padding:1px 8px;border-radius:6px;font-size:.85rem;margin-right:4px}
+  .paypal-pay{margin-top:8px;color:var(--muted);font-size:.92rem}
+  .paypal-email{color:var(--gold2);font-weight:700}
+  .paypal-btn{display:inline-block;margin-top:10px;background:#ffc439;color:#003087;font-weight:800;padding:8px 16px;border-radius:8px;text-decoration:none;font-size:.92rem}
+
+  /* ---------- Seller rules (separate window) ---------- */
+  .rules-link{
+    display:inline-block;text-decoration:none;
+    background:transparent;border:1px solid var(--gold-dim);border-radius:999px;
+    color:var(--gold2);padding:8px 18px;font-family:inherit;font-size:.9rem;cursor:pointer;
+  }
+  .rules-link:hover{border-color:var(--gold);background:var(--card)}
+  .rules-wrap{text-align:center;margin-top:16px}
+  .modal-overlay{
+    position:fixed;inset:0;z-index:100;background:rgba(5,6,14,.78);
+    display:flex;align-items:flex-start;justify-content:center;
+    padding:24px 14px;overflow-y:auto;
+  }
+  .modal-overlay[hidden]{display:none}
+  .modal-box{
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--gold-dim);border-radius:var(--radius);
+    max-width:640px;width:100%;padding:24px 24px 20px;position:relative;
+    margin:auto 0;
+  }
+  .modal-box h3{color:var(--gold2);font-weight:normal;font-size:1.3rem;text-align:center;margin-bottom:14px}
+  .modal-box h4{color:var(--gold2);font-weight:normal;font-size:1.05rem;margin:18px 0 6px}
+  .modal-box p{color:var(--text);font-size:.93rem;margin-bottom:8px}
+  .modal-box .rules-fee{font-size:1rem}
+  .modal-box .rules-fee strong{color:var(--gold2);font-size:1.2rem}
+  .modal-box .rules-not{color:var(--muted);font-size:.85rem}
+  .modal-box .rules-note-line{color:var(--muted);font-size:.85rem;margin-top:14px}
+  .modal-close{
+    position:absolute;top:8px;right:12px;background:transparent;border:0;
+    color:var(--muted);font-size:1.6rem;line-height:1;cursor:pointer;padding:4px 8px;
+  }
+  .modal-close:hover{color:var(--gold2)}
+  [dir="rtl"] .modal-close{right:auto;left:12px}
+
+  /* ---------- Rules page (static) ---------- */
+  .back-wrap{margin-top:20px}
+  .back-link{color:var(--gold2);text-decoration:none;font-size:.95rem}
+  .back-link:hover{text-decoration:underline}
+  .rules-static{padding:22px 0 10px}
+  .rules-static .modal-box{margin:0 auto}
+
+  /* ---------- Seller registration page ---------- */
+  .launch-bar{background:var(--gold,#c9a227);color:#1a1405;text-align:center;font-weight:600;padding:8px 14px;font-size:15px;letter-spacing:.02em}
+  .intro-panel{
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;max-width:640px;margin:0 auto 18px;
+  }
+  .intro-panel p{font-size:.96rem;margin-bottom:10px}
+  .intro-panel p:last-child{margin-bottom:0}
+  .fee-box{
+    background:rgba(212,175,55,.08);border:1px solid var(--gold-dim);border-radius:10px;
+    padding:14px 16px;max-width:640px;margin:0 auto 18px;text-align:center;
+  }
+  .fee-box .fee-big{font-size:1.05rem}
+  .fee-box .fee-big strong{color:var(--gold2);font-size:1.35rem}
+  .fee-box p{color:var(--muted);font-size:.9rem;margin-top:6px}
+  .form-panel fieldset{border:1px solid var(--line);border-radius:10px;padding:12px 14px 6px;margin:16px 0 4px}
+  .form-panel legend{color:var(--gold2);font-size:.92rem;padding:0 6px}
+  .check-row{display:flex;align-items:flex-start;gap:9px;margin:0 0 9px;font-size:.94rem;color:var(--text);cursor:pointer}
+  .check-row input[type="checkbox"]{width:auto;margin-top:3px;accent-color:var(--gold);flex:0 0 auto}
+  .rules-check{margin-top:16px}
+  .form-err{display:none;text-align:center;color:var(--danger);margin-top:14px;font-size:.95rem}
+  .reg-ok{
+    display:none;max-width:640px;margin:0 auto;text-align:center;
+    background:rgba(87,199,133,.10);border:1px solid var(--ok);border-radius:var(--radius);
+    padding:26px 22px;font-size:1.05rem;color:var(--text);
+  }
+</style>
+</head>
+<body>
+<div class="launch-bar">This platform is not yet active — we launch very soon.</div>
+
+<header>
+  <div class="wrap header-in">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="Old New World">
+      <span>
+        <span class="bname">Old New World</span><br>
+        <span class="bsub">Buy • Sell</span>
+      </span>
+    </a>
+    <div class="spacer"></div>
+    <a class="btn-sell-head" href="rules.html">Seller rules</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="back-wrap"><a class="back-link" href="index.html">&larr; Back to the marketplace</a></p>
+
+  <div class="hero" style="padding:30px 0 8px">
+    <h1>Sell on Old New World</h1>
+    <p>Old New World is a marketplace operated by SADEmma LLC. Your business gets its own store page: you list your products, you sell them and you ship them — and you set your own terms, shown openly on your page.</p>
+  </div>
+
+  <div class="fee-box">
+    <div class="fee-big"><strong>7%</strong> on sales up to $10,000 &nbsp;•&nbsp; <strong>3%</strong> on sales over $10,000</div>
+    <p>Our commission is charged only when an item sells. Listing is always free — no sale, no fee, ever.</p>
+  </div>
+
+  <div class="intro-panel">
+    <p><strong>How it works:</strong> register below, we review your registration and contact you to set up your store page. You keep control of your prices, shipping, returns and dispatch times — tick your terms in the form and they become part of your store page.</p>
+    <p>The platform is in its launch phase: payments and escrow are not active yet (see the <a href="rules.html">Seller rules</a>). Registering now reserves your place in the first group of sellers.</p>
+  </div>
+
+  <div class="form-panel" id="reg-panel">
+    <form id="seller-form" novalidate>
+      <label for="s-business">Business name *</label>
+      <input id="s-business" type="text" required maxlength="120" placeholder="e.g. Desert Rose Gifts LLC">
+      <label for="s-contact">Contact person *</label>
+      <input id="s-contact" type="text" required maxlength="80" placeholder="Your name">
+      <label for="s-email">Email *</label>
+      <input id="s-email" type="email" required maxlength="120" placeholder="you@yourbusiness.com">
+      <label for="s-website">Website</label>
+      <input id="s-website" type="text" maxlength="200" placeholder="https://…">
+      <label for="s-cat">What do you sell? — category *</label>
+      <select id="s-cat" required>
+        <option value="">Choose a category…</option>
+        <option>Electronics &amp; appliances</option>
+        <option>Clothing</option>
+        <option>Toys &amp; kids</option>
+        <option>Furniture &amp; home</option>
+        <option>Vehicles &amp; parts</option>
+        <option>Sports &amp; hobbies</option>
+        <option>Other</option>
+      </select>
+      <label for="s-sells">Tell us what you sell</label>
+      <textarea id="s-sells" maxlength="600" placeholder="Your products, brands, price range…"></textarea>
+      <label for="s-country">Country *</label>
+      <input id="s-country" type="text" required maxlength="80" placeholder="e.g. United States">
+      <label for="s-state">State / region</label>
+      <input id="s-state" type="text" maxlength="80" placeholder="e.g. Arizona">
+
+      <h3 style="color:var(--gold2);font-weight:normal;font-size:1.12rem;text-align:center;margin:22px 0 2px">Your store, your terms — tick what you offer</h3>
+
+      <fieldset>
+        <legend>Shipping</legend>
+        <label class="check-row"><input type="checkbox" name="t-shipping" value="Free shipping"> Free shipping</label>
+        <label class="check-row"><input type="checkbox" name="t-shipping" value="Flat rate"> Flat rate</label>
+        <label class="check-row"><input type="checkbox" name="t-shipping" value="Calculated by weight"> Calculated by weight</label>
+        <label class="check-row"><input type="checkbox" name="t-shipping" value="Local pickup"> Local pickup</label>
+        <label class="check-row"><input type="checkbox" name="t-shipping" value="International shipping"> International shipping</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Returns</legend>
+        <label class="check-row"><input type="checkbox" name="t-returns" value="Returns accepted 14 days"> Returns accepted — 14 days</label>
+        <label class="check-row"><input type="checkbox" name="t-returns" value="Returns accepted 30 days"> Returns accepted — 30 days</label>
+        <label class="check-row"><input type="checkbox" name="t-returns" value="No returns"> No returns</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Dispatch</legend>
+        <label class="check-row"><input type="checkbox" name="t-dispatch" value="Ships within 24h"> Ships within 24h</label>
+        <label class="check-row"><input type="checkbox" name="t-dispatch" value="Ships within 2-3 business days"> Ships within 2–3 business days</label>
+        <label class="check-row"><input type="checkbox" name="t-dispatch" value="Ships within a week"> Ships within a week</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Selling</legend>
+        <label class="check-row"><input type="checkbox" name="t-selling" value="Fixed price"> Fixed price</label>
+        <label class="check-row"><input type="checkbox" name="t-selling" value="Auctions too"> Auctions too</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Payment you accept</legend>
+        <label class="check-row"><input type="checkbox" name="t-payment" value="Card"> Card</label>
+        <label class="check-row"><input type="checkbox" name="t-payment" value="PayPal"> PayPal</label>
+        <label class="check-row"><input type="checkbox" name="t-payment" value="Other"> Other</label>
+      </fieldset>
+
+      <label class="check-row rules-check"><input type="checkbox" id="s-rules" required> I accept the <a href="rules.html" target="_blank" rel="noopener">Seller rules</a> of Old New World. *</label>
+
+      <button class="btn-submit" type="submit" id="s-submit">Register as a seller</button>
+      <div class="form-err" id="reg-err">Something went wrong — your registration was not saved. Please check your connection and try again.</div>
+    </form>
+  </div>
+
+  <div class="reg-ok" id="reg-ok">Thank you — your registration is in; we will contact you.</div>
+
+  <p class="not-allowed">Not allowed: live animals, weapons, medicines, food, and anything illegal to sell.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand">Old New World</div>
+    <p>old-new-world.com</p>
+    <p>Operated by SADEmma LLC</p>
+    <p>Buy • Sell — new &amp; pre-owned, from people to people.</p>
+    <p class="rules-wrap"><a class="rules-link" href="rules.html">Seller rules</a></p>
+  </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+<script>
+/* Old New World — seller registration.
+   Registrations are saved to the same Firebase project as the rest of
+   the network (skunky-chat), under skunky/meta/onw-sellers, using the
+   anonymous sign-in pattern from visits.js: the database rules deny
+   unauthenticated writes. */
+(function () {
+  "use strict";
+
+  var firebaseConfig = {
+    apiKey: "AIzaSyD6P77t3RW6hD_-5-_czQaYWVg3-kQopr4",
+    authDomain: "skunky-chat.firebaseapp.com",
+    databaseURL: "https://skunky-chat-default-rtdb.firebaseio.com",
+    projectId: "skunky-chat",
+    storageBucket: "skunky-chat.firebasestorage.app",
+    messagingSenderId: "714192792046",
+    appId: "1:714192792046:web:9836add82074dc772106ff"
+  };
+
+  var form = document.getElementById("seller-form");
+  var errBox = document.getElementById("reg-err");
+  var okBox = document.getElementById("reg-ok");
+  var panel = document.getElementById("reg-panel");
+  var submitBtn = document.getElementById("s-submit");
+  if (!form) { return; }
+
+  function val(id) {
+    var el = document.getElementById(id);
+    return el ? el.value.trim() : "";
+  }
+  function ticks(name) {
+    var out = [];
+    var boxes = form.querySelectorAll('input[name="' + name + '"]:checked');
+    for (var i = 0; i < boxes.length; i++) { out.push(boxes[i].value); }
+    return out;
+  }
+  function fail() {
+    errBox.style.display = "block";
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Register as a seller";
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    errBox.style.display = "none";
+
+    if (!val("s-business") || !val("s-contact") || !val("s-email") ||
+        !val("s-cat") || !val("s-country")) {
+      errBox.textContent = "Please fill in the required fields (marked *).";
+      errBox.style.display = "block";
+      return;
+    }
+    if (!document.getElementById("s-rules").checked) {
+      errBox.textContent = "Please accept the Seller rules to register.";
+      errBox.style.display = "block";
+      return;
+    }
+    if (!window.firebase) { fail(); return; }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending…";
+
+    if (!firebase.apps.length) { firebase.initializeApp(firebaseConfig); }
+    var db = firebase.database();
+
+    var record = {
+      business: val("s-business"),
+      contact: val("s-contact"),
+      email: val("s-email"),
+      website: val("s-website"),
+      category: val("s-cat"),
+      sells: val("s-sells"),
+      country: val("s-country"),
+      state: val("s-state"),
+      terms: {
+        shipping: ticks("t-shipping"),
+        returns: ticks("t-returns"),
+        dispatch: ticks("t-dispatch"),
+        selling: ticks("t-selling"),
+        payment: ticks("t-payment")
+      },
+      rulesAccepted: true,
+      ts: firebase.database.ServerValue.TIMESTAMP
+    };
+
+    function write() {
+      db.ref("skunky/meta/onw-sellers").push(record).then(function () {
+        panel.style.display = "none";
+        okBox.style.display = "block";
+        okBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      }).catch(function () { fail(); });
+    }
+
+    var auth = firebase.auth();
+    if (auth.currentUser) { write(); }
+    else {
+      auth.signInAnonymously().then(write).catch(function () { fail(); });
+    }
+  });
+})();
+</script>
+</body>
+</html>
